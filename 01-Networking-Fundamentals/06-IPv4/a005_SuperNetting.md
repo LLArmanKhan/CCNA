@@ -144,6 +144,16 @@ This is how supernetting reduces the number of entries in a router's routing tab
 8. To perform supernetting:
    - Convert the Network IDs into binary.
    - Perform the AND operation to obtain the common network address in this example.
+
+  ---
+
+## 8. References
+
+**Video:** Supernetting in Hindi/Urdu | What is Supernetting | How to do Supernetting | CCNA Full course
+
+**Channel:** Technical Guftugu
+
+**Link:** https://youtu.be/x3ffllGPgSg?si=mTbVMsOdIqIoxaWq
    - Find the first different bit from MSB towards LSB.
    - Calculate the new CIDR value using the common leading bits.
 
