@@ -35,7 +35,7 @@ A hub always broadcasts incoming data to all its other connected ports.
 
 Consider an example where four computers (PC1, PC2, PC3 and PC4) are connected to a hub.
 
-![alt text](b4_image.png)
+![alt text](b0004_image.png)
 
 Suppose PC1 wants to send data to PC4.
 
@@ -101,7 +101,7 @@ IV. It regenerates and retimes the signal.
 V. The regenerated signal continues towards its destination.
 ### Example: 10BASE2 Ethernet
 
-![alt text](b5_image.png)
+![alt text](b0005_image.png)
 
 A 10BASE2 coaxial Ethernet segment supports a maximum cable segment length of approximately 185 metres.
 
@@ -134,7 +134,7 @@ A two-port bridge has the following devices:
 - Port 2: C, D, G and H.
 Initially, the bridge has an empty MAC address table.
 
-![alt text](b6_image.png)
+![alt text](b0006_image.png)
 
 
 ### Case 1: A sends data to H
@@ -411,9 +411,8 @@ For example, if an eight-port switch has eight connected PCs:
 - PC3 is connected to Port 3.
 - This continues up to PC8 on Port 8.
 Therefore:
-\[
-\text{Collision Domains} = \text{Number of Switch Ports}
-\]
+
+Collision Domains = Number of Switch Ports
 
 For an eight-port switch, there are eight collision domains.
 ### Full-Duplex Communication
@@ -469,7 +468,7 @@ The commonly used topology for connecting end devices to an Ethernet switch is *
 
 In a star topology, every PC has an individual connection to a central switch.
 
-![alt text](b7_image.png)
+![alt text](b0007_image.png)
 
 
 ### 6. Router
@@ -531,7 +530,7 @@ Consider a network in which one router has two ports (interfaces).
 - **Port 1:** Connected to Switch 1, and Switch 1 is connected to PC-A, PC-B and PC-C.
 - **Port 2:** Connected to Switch 2, and Switch 2 is connected to PC-D, PC-E, PC-F and PC-G.
 
-![alt text](b8_image.png)
+![alt text](b0008_image.png)
 
 The network configuration is as follows:
 

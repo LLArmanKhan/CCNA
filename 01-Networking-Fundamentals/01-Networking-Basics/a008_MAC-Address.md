@@ -56,7 +56,7 @@ It is divided into two parts:
 
 **48-bit MAC Address**
 
-![alt text](b9_image.png)
+![alt text](b0009_image.png)
 
 **Part 1: OUI (Organizationally Unique Identifier) – First 24 Bits**
 

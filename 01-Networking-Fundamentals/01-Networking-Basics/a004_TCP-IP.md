@@ -41,7 +41,7 @@ We will follow the 4-Layer TCP/IP Model.
 
 **Mapping of OSI Model and TCP/IP Model**
 
-![alt text](b1_image.png)
+![alt text](b0001_image.png)
 
 | OSI Model (7 Layers) | TCP/IP Model (4 Layers) |
 | --- | --- |
@@ -68,7 +68,7 @@ When a sender transmits information, data passes through different layers. Each 
 
 The data unit changes as it moves down the layers.
 
-![alt text](b2_image.png)
+![alt text](b0002_image.png)
 
 | Layer | Data Unit (PDU) |
 | --- | --- |
@@ -257,7 +257,7 @@ This is possible because they follow common networking protocols and standards.
 
 ## **7. TCP/IP Model — Layer-by-Layer Explanation**
 
-![alt text](b3_image.png)
+![alt text](b0003_image.png)
 
 ### **Layer 1: Application Layer**
 
