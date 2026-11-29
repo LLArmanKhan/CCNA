@@ -423,3 +423,13 @@ The selected route is then installed in the routing table, provided it is prefer
 3. **Dijkstra's Algorithm** calculates the shortest-path tree using the link-state database.
 
 OSPF organizes a network into areas, discovers neighbors using Hello Packets, exchanges link-state information, builds its topology database, calculates the best paths, and installs selected routes in the routing table.
+
+   ---
+
+## 12. References
+
+**Video:** CCNA Full Course in Hindi 2025, Complete CCNA Course Day 13 by Pradeep Sir
+
+**Channel:** Networkers Guru
+
+**Link:** https://youtu.be/sIMUnBl-MZQ?si=Fh6-ksIo5F06OdIy
