@@ -567,3 +567,13 @@ Let's summarize this concept:
 - **SVI:** Switch Virtual Interface.
 - **Inter-VLAN Routing:** Routing traffic between different VLANs.
 - **Routed Port:** A physical switch port configured as a Layer 3 interface.
+
+---
+
+## 17. References
+
+**Video:** CCNA Full Course Day 18 | CCNA Training 2025 | What is VLAN | VLAN Explained Simply
+
+**Channel:** Networkers Guru
+
+**Link:** https://youtu.be/BfiZ5h5s9_o?si=uCv7S3jYqbhB4RC1
