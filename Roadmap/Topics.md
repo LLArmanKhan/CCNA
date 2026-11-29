@@ -18,7 +18,7 @@
 │   ├── 02-Network-Devices/
 │   │   ├── Routers/
 │   │   │   ├── Router-Introduction.md ✅
-│   │   │   ├── Router-Components.md 
+│   │   │   ├── Router-Components.md  
 │   │   │   ├── Router-Interfaces.md 
 │   │   │   ├── Router-Configuration.md 
 │   │   │   └── Packet-Forwarding.md
@@ -73,7 +73,7 @@
 │   │   ├── IPv4-Addressing.md ✅
 │   │   ├── Public-vs-Private-IP.md
 │   │   ├── Subnetting.md ✅
-│   │   ├── CIDR-Notation.md
+│   │   ├── CIDR-Notation.md ✅
 │   │   ├── Network-Host-Broadcast-Addresses.md
 │   │   └── VLSM.md ✅
 |   |   |-- SuperNetting.md ✅
