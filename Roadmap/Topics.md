@@ -25,7 +25,7 @@
 │   │   │
 │   │   ├── Switches/
 │   │   │   ├── Switch-Introduction.md ✅
-│   │   │   ├── Layer-2-vs-Layer-3-Switches.md
+│   │   │   ├── Layer-2-vs-Layer-3-Switches.md ✅
 │   │   │   ├── MAC-Address-Table.md
 │   │   │   ├── MAC-Learning-and-Aging.md
 │   │   │   ├── Frame-Forwarding-and-Flooding.md
@@ -179,7 +179,7 @@
 │       └── First-Hop-Redundancy-Protocols.md
 │
 ├── 04-IP-Services/
-│   ├── 01-NAT/
+│   ├── 01-NAT/ ✅
 │   │   ├── NAT-Introduction.md
 │   │   ├── Static-NAT.md
 │   │   └── Dynamic-NAT-and-Pools.md
@@ -188,7 +188,7 @@
 │   │   ├── DHCP-Introduction.md ✅
 │   │   ├── DHCP-DORA-Process.md ✅
 │   │   ├── DHCP-Client.md ✅
-│   │   └── DHCP-Relay.md
+│   │   └── DHCP-Relay.md ✅
 │   │
 │   ├── 03-DNS/
 │   │   └── DNS-Introduction.md ✅
