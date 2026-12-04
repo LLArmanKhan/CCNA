@@ -407,3 +407,11 @@ This is how PAT uses port numbers and NAT table entries to identify the appropri
 | Public IP requirement | One per device | Public IP pool | Single public IP can serve multiple devices |
 | Assignment | Fixed | Dynamic | Uses translated port numbers |
 | Main purpose | Fixed IP mapping | Dynamic allocation from a public IP pool | Multiple devices sharing one public IP |
+
+## 7. Reference
+
+**Video:** CCNA Full Course Playlist | NAT | CCNA Course 2025 | CCNA Day 20
+
+**Channel:** Networkers Guru
+
+**Link:** https://youtu.be/_ndGuX96ayI?si=PZXYRp7zo5A1t67U
