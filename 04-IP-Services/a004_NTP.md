@@ -142,3 +142,11 @@ This hierarchy can continue further.
 7. NTP helps correlate logs and troubleshoot network failures.
 8. NTP synchronization is periodic, not necessarily an immediate push from the server.
 9. NTP uses Stratum levels to represent the hierarchy of time sources.
+
+## 8. Reference
+
+**Video:** CCNA Playlist 2025 | CCNA Videos Day 23 IP Services Part 1 | CCNA Videos
+
+**Channel:** Networkers Guru
+
+**Link:** https://youtu.be/AoCEMBRv8js?si=IPY1IK8u1YALGFGo
