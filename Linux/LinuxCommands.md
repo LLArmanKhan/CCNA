@@ -203,24 +203,24 @@
 
 # **Linux Commands – Quick Revision (Lecture 03)**
 
-## **1.&#x20;**`head`**&#x20;(Display Beginning of File)**
+## **1. `head` (Display Beginning of File)**
 
 - Used to display the first 10 lines of a file by default.
 - We can also specify how many starting lines we want to display.
 
-## **2.&#x20;**`tail`**&#x20;(Display End of File)**
+## **2. `tail` (Display End of File)**
 
 - Used to display the last 10 lines of a file by default.
 - We can also specify how many ending lines we want to display.
 
-## **3.&#x20;**`more`**&#x20;(View File Page by Page)**
+## **3. `more` (View File Page by Page)**
 
 - Used to display a file one screen/page at a time.
 - Allows us to read large files without displaying the entire content at once.
 - Press `Space` to move to the next page.
 - Press `q` to quit.
 
-## **4.&#x20;**`less`**&#x20;(View and Navigate File Content)**
+## **4. `less` (View and Navigate File Content)**
 
 - Used to view large files without loading the entire content onto the terminal at once.
 - Allows us to move both forward and backward through the file.
@@ -232,18 +232,18 @@
 - `more` – Mainly used to move forward page by page.
 - `less` – Allows both forward and backward navigation, along with searching.
 
-## **5.&#x20;**`hostname`**&#x20;(Display Hostname)**
+## **5. `hostname` (Display Hostname)**
 
 - Used to display the hostname of the Linux system.
 - A hostname is a name assigned to a system/server to identify it on a network.
 - In cloud environments like AWS EC2, each server has a hostname.
 
-## **6.&#x20;**`ifconfig`**&#x20;(Interface Configuration)**
+## **6. `ifconfig` (Interface Configuration)**
 
 - Used to display network interface information of the Linux system.
 - Provides details about the network interfaces available on the server.
 
-**Major information displayed by&#x20;**`ifconfig`**:**
+**Major information displayed by `ifconfig`:**
 
 - IP Address – IPv4 address assigned to the network interface.
 - Netmask – Defines the network portion of the IP address.
@@ -255,27 +255,27 @@
 - RX Errors / TX Errors – Network transmission or reception errors.
 - Interface Status – Indicates whether the interface is active or inactive.
 
-## **7.&#x20;**`hostname -i`**&#x20;(Display Host IP Address)**
+## **7. `hostname -i` (Display Host IP Address)**
 
-\- Used to resolve and display the IP address associated with the system's hostname.
+- Used to resolve and display the IP address associated with the system's hostname.
 
 **Important Note:**
 
 - `hostname -i` may return a loopback or unexpected address depending on hostname resolution configuration.
 - To display assigned IP addresses more reliably, use `hostname -I` (capital I).
 
-## **8.&#x20;**`cat /etc/os-release`**&#x20;(Display OS Information)**
+## **8. `cat /etc/os-release` (Display OS Information)**
 
 - Used to display information about the Linux operating system.
 - The `/etc/os-release` file stores identification information about the installed operating system.
 
-### **Using Wildcard (**`*`**) to Match Filenames**
+### **Using Wildcard (`*`) to Match Filenames**
 
 - If we don't know the complete filename, we can use the wildcard (`*`) symbol.
 - `*` means zero or more characters.
 - The shell matches filenames based on the pattern before executing the command.
 
-## **9.&#x20;**`yum`**&#x20;(Yellowdog Updater Modified)**
+## **9. `yum` (Yellowdog Updater Modified)**
 
 - `yum` is a package manager used in Linux distributions such as Amazon Linux 2, RHEL and CentOS.
 - It is used to install, remove and update software packages.
@@ -285,29 +285,25 @@
 
 **A. Install a Package**
 
-\- `yum install package_name`
-
+- `yum install package_name`
 - Installs the specified software package.
 
 **B. Remove a Package**
 
-\- `yum remove package_name`
-
+- `yum remove package_name`
 - Removes the specified software package.
 
 **C. Update a Package**
 
-\- `yum update package_name`
-
+- `yum update package_name`
 - Updates the specified package to an available newer version.
 
 **D. Update All Packages**
 
-\- `yum update`
-
+- `yum update`
 - Updates all installed packages for which updates are available.
 
-### **Using&#x20;**`-y`**&#x20;Option with yum**
+### **Using `-y` Option with yum**
 
 - `-y` automatically answers Yes to confirmation prompts.
 - It avoids repeatedly asking for user confirmation during package operations.
@@ -321,7 +317,7 @@
 - `yum update -y package_name`
   - Updates the package and automatically confirms prompts.
 
-## **10.&#x20;**`service`**&#x20;(Manage Services)**
+## **10. `service` (Manage Services)**
 
 - Used to start, stop and check the status of services running on a Linux system.
 - A service is a background process that provides a particular functionality.
@@ -331,23 +327,20 @@
 
 **A. Start a Service**
 
-\- `service service_name start`
-
+- `service service_name start`
 - Starts the specified service.
 
 **B. Stop a Service**
 
-\- `service service_name stop`
-
+- `service service_name stop`
 - Stops the specified service.
 
 **C. Check Service Status**
 
-\- `service service_name status`
-
+- `service service_name status`
 - Displays whether the service is running or stopped.
 
-## **11.&#x20;**`chkconfig`**&#x20;(Configure Automatic Service Startup)**
+## **11. `chkconfig` (Configure Automatic Service Startup)**
 
 - Used in traditional SysV-based Linux systems to configure whether a service starts automatically during system boot.
 - Helps automate service startup whenever the server restarts.
@@ -359,28 +352,28 @@
 - `chkconfig service_name off`
   - Disables automatic startup of the service.
 
-## **12.&#x20;**`yum list installed`**&#x20;(List Installed Packages)**
+## **12. `yum list installed` (List Installed Packages)**
 
 - Used to display the list of software packages installed on the Linux system.
 - Displays package names, versions and repository-related information.
 
-## **13.&#x20;**`which`**&#x20;(Locate Executable)**
+## **13. `which` (Locate Executable)**
 
-- Used to check whether a particular package exists in the server or not
+- Used to check whether a particular package exists in the server or not.
 - Used to find the location of an executable command.
 - Searches for the executable in directories specified by the `PATH` environment variable.
 
-## **14.&#x20;**`whoami`**&#x20;(Who Am I?)**
+## **14. `whoami` (Who Am I?)**
 
 - Used to display the username of the currently effective user.
 - Helps identify which user is currently executing commands.
 
-## **15.&#x20;**`echo`**&#x20;(Display Message)**
+## **15. `echo` (Display Message)**
 
 - Used to display text or messages on the current terminal.
 - Prints the specified message to standard output (usually the terminal).
 
-## **16.&#x20;**`wall`**&#x20;(Write to All)**
+## **16. `wall` (Write to All)**
 
 - Stands for Write to All.
 - Used to broadcast a message to users who are currently logged in to the Linux system.
@@ -395,41 +388,100 @@
 - Users who are not logged in will not see the message.
 - `wall` does not store messages for offline users.
 
-## **17.&#x20;**`echo > filename`**&#x20;(Empty a File)**
+## **17. `echo > filename` (Empty a File)**
 
 - Used to remove all existing content from a file.
 - The `>` redirection operator overwrites the file.
 - If the file does not exist, it creates a new empty file.
 
+## **18. `grep "content to search" location`**
+
+- grep is used to search for a particular word or pattern inside a file.
+- It displays the lines where the searched word is found.
+- If the word appears multiple times, all matching lines are displayed.
+- By default, grep does not highlight the word in every terminal. Use `--color=auto` to highlight matching text.
+
+**Syntax:**
+
+`grep "word" filename`
+
+**Useful Options:**
+
+- `grep -i "linux" file1` – Case-insensitive search (Linux, LINUX, linux).
+- `grep -n "Linux" file1` – Displays matching lines along with line numbers.
+- `grep -in "Linux" file1` – Case-insensitive search with line numbers.
+
+## **19. `sort location`**
+
+- sort is used to arrange the lines of a file in alphabetical order.
+- By default, it sorts lines in ascending order.
+- It displays the sorted output in the terminal; it does not modify the original file.
+
+**Syntax:**
+
+`sort filename`
+
+**Useful Options:**
+
+- `sort -r file1` – Sorts in reverse order.
+- `sort -n file1` – Sorts numerically instead of alphabetically.
+- `sort -u file1` – Sorts and removes duplicate lines from the output.
+
+**To save sorted output into another file:**
+
+`sort file1 > sorted_file`
+
+**Important Note:** `sort file1` does not change the original file. To save the sorted content, use output redirection (`>`).
+
+## **20. `tree`**
+
+- Prints the hierarchical structure of the directories.
+
+**Example:**
+
+```text
+.
+├── dir1
+│   ├── dir2
+│   │   └── dir3
+│   └── file1
+├── file2
+├── file3
+└── file4
+
+```
+
+---
+
 ## **Quick Revision – Lecture 03**
 
-| Command                       | Purpose                                           |
-| ----------------------------- | ------------------------------------------------- |
-| `head filename`               | Displays first 10 lines                           |
-| `tail filename`               | Displays last 10 lines                            |
-| `more filename`               | Displays content page by page                     |
-| `less filename`               | Displays content with forward/backward navigation |
-| `hostname`                    | Displays hostname                                 |
-| `ifconfig`                    | Displays network interface details                |
-| `hostname -i`                 | Resolves hostname to IP address                   |
-| `hostname -I`                 | Displays assigned IP addresses                    |
-| `cat /etc/os-release`         | Displays OS information                           |
-| `cat /etc/os-rel*`            | Uses wildcard to match the filename               |
-| `yum install package_name`    | Installs a package                                |
-| `yum remove package_name`     | Removes a package                                 |
-| `yum update package_name`     | Updates a package                                 |
-| `yum install -y package_name` | Installs without confirmation prompts             |
-| `service name start`          | Starts a service                                  |
-| `service name stop`           | Stops a service                                   |
-| `service name status`         | Checks service status                             |
-| `chkconfig name on`           | Enables automatic startup (legacy systems)        |
-| `chkconfig name off`          | Disables automatic startup (legacy systems)       |
-| `yum list installed`          | Lists installed packages                          |
-| `which command`               | Finds executable location in PATH                 |
-| `whoami`                      | Displays current effective username               |
-| `echo message`                | Prints a message on the terminal                  |
-| `wall message`                | Broadcasts a message to logged-in users           |
-| `echo > filename`             | Empties a file or creates an empty file           |
+| Command | Purpose |
+|---|---|
+| `head filename` | Displays first 10 lines |
+| `tail filename` | Displays last 10 lines |
+| `more filename` | Displays content page by page |
+| `less filename` | Displays content with forward/backward navigation |
+| `hostname` | Displays hostname |
+| `ifconfig` | Displays network interface details |
+| `hostname -i` | Resolves hostname to IP address |
+| `hostname -I` | Displays assigned IP addresses |
+| `cat /etc/os-release` | Displays OS information |
+| `cat /etc/os-rel*` | Uses wildcard to match the filename |
+| `yum install package_name` | Installs a package |
+| `yum remove package_name` | Removes a package |
+| `yum update package_name` | Updates a package |
+| `yum install -y package_name` | Installs without confirmation prompts |
+| `service name start` | Starts a service |
+| `service name stop` | Stops a service |
+| `service name status` | Checks service status |
+| `chkconfig name on` | Enables automatic startup (legacy systems) |
+| `chkconfig name off` | Disables automatic startup (legacy systems) |
+| `yum list installed` | Lists installed packages |
+| `which command` | Finds executable location in PATH |
+| `whoami` | Displays current effective username |
+| `echo message` | Prints a message on the terminal |
+| `wall message` | Broadcasts a message to logged-in users |
+| `echo > filename` | Empties a file or creates an empty file |
 
------------------------------------------------------------------------------------------
+---
 
