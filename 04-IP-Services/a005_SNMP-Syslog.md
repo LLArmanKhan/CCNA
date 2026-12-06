@@ -576,3 +576,11 @@ Both technologies complement each other and help network administrators monitor,
 - Both SNMP and Syslog help administrators manage and troubleshoot large networks.
 
 These two technologies work together to provide better visibility into network health, performance, events, and failures.
+
+# 5. Reference
+
+**Video:** CCNA Playlist 2025 | CCNA Training Videos 2025 | CCNA Full Course Day 24
+
+**Channel:** Networkers Guru
+
+**Link:** https://youtu.be/5eSzt_Kp6e0?si=eaa6cTmStkcDlnAu
