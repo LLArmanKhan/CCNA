@@ -485,3 +485,689 @@
 
 ---
 
+
+# Linux Commands – Lecture 04
+
+## 1. `useradd username` – Create a New User
+
+- `useradd` command is used to create a new user account in a Linux system.
+- Normally, only the `root` user or a user with superuser privileges (`sudo`) can create users.
+- On systems configured with the `USERGROUPS_ENAB` setting, a primary group with the same name as the user is also created automatically.
+- Initially, that group contains the newly created user. Later, other users can also be added to that group.
+
+## 2. `groupadd groupname` – Create a New Group
+
+- `groupadd` command is used to create a new group in a Linux system.
+- A group allows us to manage multiple users together and assign permissions collectively.
+
+## 3. `gpasswd` – Add Users to a Group
+
+- `gpasswd` command is used to manage group membership.
+- We can use it to add a single user or set multiple group members.
+
+**A. Add a Single User**
+
+**Syntax:**
+
+```bash
+gpasswd -a username groupname
+```
+
+**B. Set Multiple Group Members**
+
+**Syntax:**
+
+```bash
+gpasswd -M user1,user2 groupname
+```
+
+**Important Note:** `-M` replaces the existing supplementary member list of that group. It does not simply append users. Use `-a` when you want to add a user without replacing existing members.
+
+## 4. `/etc/passwd` – User Information File
+
+- `/etc/passwd` is a system file that stores basic information about user accounts.
+- It contains information such as:
+  - Username
+  - User ID (UID)
+  - Primary Group ID (GID)
+  - Home directory
+  - Default login shell
+- It does not normally store actual user passwords. Password hashes are stored in `/etc/shadow`.
+
+## 5. `/etc/group` – Group Information File
+
+- `/etc/group` stores basic information about groups available on the Linux system.
+- It contains:
+  - Group name
+  - Group password placeholder
+  - Group ID (GID)
+  - Supplementary group members
+
+## 6. `ln -s filename softlinkname` – Create a Soft Link
+
+- A soft link, also known as a symbolic link, works like a shortcut to an actual file or directory.
+- It points to the path of the original file or directory.
+- We can access the original data through the soft link without navigating to its actual location.
+
+**Important Points:**
+
+- A soft link has its own inode.
+- If the original target is deleted or moved, the soft link may become a broken link.
+
+## 7. `ln filename hardlinkname` – Create a Hard Link
+
+- A hard link is another name for the same file data.
+- When we create a hard link, no new copy of the file data is created.
+- Both the original filename and the hard link refer to the same inode.
+- Any changes made through one name are visible through the other name because both refer to the same underlying data.
+
+**Example:**
+
+Suppose we have:
+
+- Original file: `file1`
+- Hard link: `hardlink1`
+
+Both names refer to the same file data.
+
+If we delete `file1`, the data is not deleted as long as `hardlink1` still exists. We can continue accessing the data through `hardlink1`.
+
+**Important Points:**
+
+- A hard link shares the same inode as the original file.
+- No separate copy of the file data is created.
+- Changes made through either name are reflected through the other.
+- Deleting one filename does not delete the data while another hard link still exists.
+- Hard links generally cannot be created for directories.
+- Hard links cannot cross filesystem boundaries.
+
+### Soft Link vs Hard Link
+
+| Feature | Soft Link | Hard Link |
+|---|---|---|
+| Meaning | Shortcut to a path | Another name for the same file |
+| Inode | Different inode | Same inode |
+| Directory support | Yes | Normally no |
+| Cross-filesystem | Yes | No |
+| Original deleted | Link becomes broken | Data remains if another hard link exists |
+
+## 8. `tar` – Archive Multiple Files
+
+- Suppose we have hundreds of files related to one project and want to send them together.
+- Instead of sending every file separately, we can use the `tar` command.
+- `tar` combines multiple files and directories into a single archive file.
+- This makes it easier to transfer and store multiple files together.
+- By default, `tar` creates an archive; it does not compress the data.
+
+**A. Create a TAR Archive**
+
+**Syntax:**
+
+```bash
+tar -cvf backup.tar directory_or_file
+```
+
+**Example:**
+
+```bash
+tar -cvf backup.tar mydirectory/
+```
+
+- Creates an archive named `backup.tar`.
+- Adds all files and directories inside `mydirectory/`.
+
+**Meaning of Options:**
+
+- `c` – Create a new archive.
+- `v` – Verbose; displays the files being processed.
+- `f` – Specifies the archive filename.
+
+**B. Extract a TAR Archive**
+
+**Syntax:**
+
+```bash
+tar -xvf backup.tar
+```
+
+**Example:**
+
+```bash
+tar -xvf backup.tar
+```
+
+- Extracts the files and directories from `backup.tar` into the current directory.
+
+**Meaning of Options:**
+
+- `x` – Extract files from an archive.
+- `v` – Verbose; displays the files being extracted.
+- `f` – Specifies the archive filename.
+
+## 9. `gzip` and `gunzip` – Compress and Decompress Files
+
+**A. `gzip filename` – Compress a File**
+
+- `gzip` is used to compress files and reduce their storage size.
+- By default, it replaces the original file with a compressed `.gz` file.
+
+**B. `gunzip filename` – Decompress a File**
+
+- `gunzip` is used to decompress a `.gz` file and restore its original contents.
+
+## 10. `wget url` – Download Files from the Internet
+
+- `wget` is a command-line utility used to download files from the internet.
+- It requires a URL pointing to the file we want to download.
+- It downloads the file to our system but does not install software packages.
+- Saves it in the current working directory by default.
+
+## 11. `yum` vs `wget`
+
+Both commands can be used to obtain files from the internet, but their purposes are different.
+
+**A. `yum` – Package Manager**
+
+- `yum` is a package manager used on systems such as Amazon Linux 2, RHEL, and CentOS.
+- It can search configured repositories, download packages, install them, and resolve dependencies.
+- Usually, if we know the package name, we can install it directly without manually finding its download URL.
+
+**Syntax:**
+
+```bash
+yum install package_name
+```
+
+**Example:**
+
+```bash
+sudo yum install httpd
+```
+
+- Downloads the `httpd` package from a configured repository.
+- Installs the package.
+- Handles required dependencies.
+
+**B. `wget` – Download Utility**
+
+- `wget` downloads a file using its URL.
+- It does not automatically install the downloaded package or configure it.
+
+**Example:**
+
+```bash
+wget https://example.com/package.rpm
+```
+
+- Downloads the RPM file.
+- You need a separate installation command if you want to install that package.
+
+### Difference Between `yum` and `wget`
+
+| Feature | `yum` | `wget` |
+|---|---|---|
+| Main purpose | Package management | File downloading |
+| Requires | Package name (usually) | File URL |
+| Downloads files | Yes | Yes |
+| Installs packages | Yes | No |
+| Dependency management | Yes | No |
+| Repository support | Yes | No |
+
+**Important Note:** `yum` is not limited to internet downloads. It uses configured repositories and may also use locally available package caches. Also, `wget` can download any accessible file, not just software packages.
+
+---
+
+## Quick Revision – Lecture 04
+
+| Command | Purpose |
+|---|---|
+| `useradd` | Create a new user |
+| `groupadd` | Create a new group |
+| `gpasswd -a` | Add a user to a group |
+| `gpasswd -M` | Set multiple group members |
+| `/etc/passwd` | Stores basic user account information |
+| `/etc/group` | Stores group information |
+| `ln -s` | Create a soft link |
+| `ln` | Create a hard link |
+| `tar -cvf` | Create a TAR archive |
+| `tar -xvf` | Extract a TAR archive |
+| `gzip` | Compress a file |
+| `gunzip` | Decompress a `.gz` file |
+| `wget` | Download a file using its URL |
+| `yum install` | Download and install a package |
+
+---
+
+
+# Linux Commands – Lecture 05: File Permissions
+
+## 1. Understanding Linux Permissions
+
+- In Linux, every file and directory has a permission structure consisting of 10 characters.
+- These 10 characters specify the file type and the permissions assigned to different users.
+
+**Example:**
+
+```text
+-rwxrwxrwx
+```
+
+The permission structure is divided into four parts:
+
+![alt text](b0001_image.png)
+
+### A. First Character – File Type
+
+The first character specifies whether the object is a regular file, directory, or symbolic link.
+
+| Character | Meaning |
+|---|---|
+| `-` | Regular file |
+| `d` | Directory |
+| `l` | Symbolic link |
+
+### B. Second Part – Owner Permissions
+
+- The next three characters represent the permissions of the file owner.
+- The owner is generally the user who created the file or directory, unless ownership is changed later.
+
+### C. Third Part – Group Permissions
+
+- The next three characters represent the permissions assigned to the group associated with that file or directory.
+- All users belonging to that group can receive these permissions.
+
+### D. Fourth Part – Others Permissions
+
+- The last three characters represent the permissions assigned to all other users.
+- These are users who are neither the owner nor members of the file's associated group.
+
+## 2. Understanding R, W and X Permissions
+
+Linux has three basic permission types:
+
+| Permission | Value | Meaning |
+|---|---|---|
+| `r` – Read | 4 | Read file contents |
+| `w` – Write | 2 | Modify file contents |
+| `x` – Execute | 1 | Execute a file |
+
+### For Regular Files:
+
+- **Read (`r`):** User can read the contents of the file.
+- **Write (`w`):** User can modify the contents of the file.
+- **Execute (`x`):** User can execute the file, provided it is executable.
+
+### For Directories:
+
+- **Read (`r`):** User can list the directory contents.
+- **Write (`w`):** User can create, delete, and rename entries inside the directory, subject to other permissions.
+- **Execute (`x`):** User can access or traverse the directory.
+
+**Important Note:** Directory permissions work differently from file permissions. For example, having write permission on a directory does not automatically mean you can modify the contents of every file inside it.
+
+## 3. Understanding `ls -l` Output
+
+When we execute `ls -l`, Linux displays detailed information about files and directories.
+
+**Example:**
+
+```bash
+ls -l
+```
+
+**Output:**
+
+```text
+-rwxr-xr-- 2 arman developers 1024 Dec 07 10:30 file1
+```
+
+Let's understand each field:
+
+| Field | Meaning |
+|---|---|
+| `-rwxr-xr--` | File type and permissions |
+| `2` | Hard link count |
+| `arman` | Owner name |
+| `developers` | Group owner |
+| `1024` | File size in bytes |
+| `Dec 07` | Modification date |
+| `10:30` | Modification time |
+| `file1` | File name |
+
+### Important: Understanding the Link Count
+
+- The number immediately after the permission characters represents the hard link count, not the number of symbolic links.
+- A regular file normally starts with a hard link count of 1.
+- A newly created directory commonly starts with a link count of 2 because of its `.` and parent-directory entry relationship.
+- The directory link count can increase as subdirectories are created.
+
+## 4. Understanding Primary Group and Supplementary Groups
+
+In Linux, a user can belong to multiple groups.
+
+There are two types of group memberships:
+
+### A. Primary Group
+
+- Every user has a primary group.
+- When a user is created, a primary group can also be created with the same name, depending on the system configuration.
+- When a user creates a new file or directory, its group owner is normally the user's primary group, unless special directory settings such as SGID affect group inheritance.
+
+**Example:**
+
+Suppose we have a user named `arman`.
+
+- Username: `arman`
+- Primary Group: `arman`
+
+If `arman` creates a file named `file1`, then:
+
+- Owner: `arman`
+- Group Owner: `arman`
+
+### B. Supplementary Groups
+
+- A user can also belong to additional groups apart from their primary group.
+- These additional groups are called supplementary groups.
+- We can create groups separately and add multiple users to them.
+
+**Example:**
+
+Suppose `arman` belongs to:
+
+- Primary Group: `arman`
+- Supplementary Group: `developers`
+- Supplementary Group: `tech`
+
+By default, if `arman` creates a file, its group owner will normally be `arman`, not `developers` or `tech`.
+
+## 5. SGID (Set Group ID) on Directories
+
+SGID is a special permission that can be enabled on a directory.
+
+- When SGID is enabled on a directory, files created inside that directory inherit the directory's group ownership instead of the creating user's primary group.
+- New subdirectories also inherit the parent directory's group ownership.
+- On Linux, new subdirectories generally inherit the SGID permission as well.
+
+### Example Scenario:
+
+Suppose we have a user named `arman`.
+
+His groups are:
+
+- Primary Group: `arman`
+- Supplementary Groups: `developers`
+- Supplementary Groups: `tech`
+
+Now, `arman` creates a directory named `ABC`.
+
+**Initially:**
+
+- Owner: `arman`
+- Group: `arman`
+
+Now suppose we change the group owner of `ABC` to `developers` and enable SGID on it.
+
+```bash
+sudo chgrp developers ABC
+chmod g+s ABC
+```
+
+Now, whenever `arman` creates a file or subdirectory inside `ABC`:
+
+**Group Owner: `developers`**
+
+This happens because SGID is enabled on the `ABC` directory.
+
+### Important Points:
+
+- SGID is enabled on a particular directory, not automatically across the entire system.
+- Files and subdirectories created inside that directory inherit its group ownership.
+- This is useful when multiple users work together on a shared project directory.
+
+## 6. `chmod` – Change File and Directory Permissions
+
+- `chmod` stands for Change Mode.
+- It is used to modify the permissions of files and directories.
+- We can change permissions using two methods:
+
+  1. Numeric method (Octal method).
+  2. Symbolic method.
+
+Before understanding these methods, remember the permission values:
+
+| Permission | Numeric Value |
+|---|---|
+| Read (`r`) | 4 |
+| Write (`w`) | 2 |
+| Execute (`x`) | 1 |
+
+We calculate the permission value by adding these numbers.
+
+| Permission | Calculation | Value |
+|---|---|---|
+| `rwx` | 4 + 2 + 1 | 7 |
+| `rw-` | 4 + 2 | 6 |
+| `r-x` | 4 + 1 | 5 |
+| `r--` | 4 | 4 |
+| `-wx` | 2 + 1 | 3 |
+| `-w-` | 2 | 2 |
+| `--x` | 1 | 1 |
+| `---` | 0 | 0 |
+
+**Important:** We always calculate permissions in the order `rwx`, using values 4, 2, and 1.
+
+### A. Numeric Method (Octal Method)
+
+In this method, we represent owner, group, and others permissions using three numeric values.
+
+**Syntax:**
+
+```bash
+chmod XYZ filename
+```
+
+- `X` represents owner permissions.
+- `Y` represents group permissions.
+- `Z` represents others permissions.
+
+**Example Scenario:**
+
+Suppose we have a file with these initial permissions:
+
+```text
+-rwxr--r--
+```
+
+Now we want to change its permissions:
+
+- Owner: Read, Write and Execute (`rwx`)
+- Group: Read and Write (`rw-`)
+- Others: Read and Execute (`r-x`)
+
+Let's calculate:
+
+| User Category | Permissions | Calculation | Value |
+|---|---|---|---|
+| Owner | `rwx` | 4 + 2 + 1 | 7 |
+| Group | `rw-` | 4 + 2 | 6 |
+| Others | `r-x` | 4 + 1 | 5 |
+
+Therefore, the command will be:
+
+```bash
+chmod 765 file1
+```
+
+**Result:**
+
+```text
+-rwxrw-r-x
+```
+
+This gives:
+
+- Owner: Read, Write and Execute.
+- Group: Read and Write.
+- Others: Read and Execute.
+
+### B. Symbolic Method
+
+In this method, instead of calculating numeric values, we directly specify the permissions using letters.
+
+**We use these symbols:**
+
+| Symbol | Represents |
+|---|---|
+| `u` | User (Owner) |
+| `g` | Group |
+| `o` | Others |
+| `a` | All (User, Group and Others) |
+
+**We use these operators:**
+
+| Operator | Meaning |
+|---|---|
+| `+` | Add permission |
+| `-` | Remove permission |
+| `=` | Set exact permissions |
+
+**Examples:**
+
+**1. Give Owner Read, Write and Execute Permissions**
+
+```bash
+chmod u=rwx file1
+```
+
+- Gives the owner `rwx` permissions.
+
+**2. Give Group Read and Write Permissions**
+
+```bash
+chmod g=rw file1
+```
+
+- Gives the group `rw-` permissions.
+
+**3. Give Others Read and Execute Permissions**
+
+```bash
+chmod o=rx file1
+```
+
+- Gives others `r-x` permissions.
+
+**4. Remove Write Permission from Group**
+
+```bash
+chmod g-w file1
+```
+
+- Removes the write permission from the group.
+- Other existing permissions remain unchanged.
+
+**5. Add Write Permission to Others**
+
+```bash
+chmod o+w file1
+```
+
+- Adds the write permission to others.
+- Other existing permissions remain unchanged.
+
+**Important Note:** The `=` operator replaces the existing permissions for the specified category, whereas `+` and `-` add or remove individual permissions.
+
+### Both Methods Can Achieve the Same Result
+
+**Numeric Method:**
+
+```bash
+chmod 765 file1
+```
+
+**Symbolic Method:**
+
+```bash
+chmod u=rwx,g=rw,o=rx file1
+```
+
+## 7. `chown` – Change File Owner
+
+- `chown` stands for Change Owner.
+- It is used to change the owner of a file or directory.
+- Normally, root privileges or `sudo` are required to change ownership.
+
+**Syntax:**
+
+```bash
+chown new_owner filename
+```
+
+**Example:**
+
+```bash
+sudo chown rahul file1
+```
+
+- Changes the owner of `file1` to `rahul`.
+
+**To change the owner of a directory:**
+
+```bash
+sudo chown rahul directory1
+```
+
+**To change owner and group together:**
+
+```bash
+sudo chown rahul:developers file1
+```
+
+- Owner becomes `rahul`.
+- Group owner becomes `developers`.
+
+## 8. `chgrp` – Change Group Owner
+
+- `chgrp` stands for Change Group.
+- It is used to change the group ownership of a file or directory.
+- Root can change group ownership freely; a regular user can generally change it only to a group they belong to.
+
+**Syntax:**
+
+```bash
+chgrp new_group filename
+```
+
+**Example:**
+
+```bash
+sudo chgrp developers file1
+```
+
+- Changes the group owner of `file1` to `developers`.
+
+**To change the group owner of a directory:**
+
+```bash
+sudo chgrp developers directory1
+```
+
+---
+
+## Quick Revision – Lecture 05
+
+| Command / Concept | Purpose |
+|---|---|
+| `ls -l` | Displays file permissions and detailed information |
+| `r` | Read permission |
+| `w` | Write permission |
+| `x` | Execute permission |
+| `chmod` | Change file or directory permissions |
+| `chmod 765 file1` | Set owner `rwx`, group `rw`, others `rx` |
+| `chmod u=rwx file1` | Set owner permissions |
+| `chmod g-w file1` | Remove group write permission |
+| `chmod o+w file1` | Add others write permission |
+| `chown` | Change file owner |
+| `chgrp` | Change group owner |
+| `chmod g+s directory` | Enable SGID on a directory |
