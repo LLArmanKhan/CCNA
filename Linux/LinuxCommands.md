@@ -1,6 +1,6 @@
 ## **Linux Commands – Quick Revision (Lecture 01)**
 
-- [root@ip-172-31-2-113 ec2-user]$ --> non-root user
+- [root@ip-172-31-2-113 ec2-user]$ --> non-root user 
 - [root@ip-172-31-2-113 ec2-user]# --> root user
 
 **1.** `cat > filename`
