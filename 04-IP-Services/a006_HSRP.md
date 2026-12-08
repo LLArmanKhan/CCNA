@@ -700,3 +700,11 @@ In an HSRP network, end devices communicate with a Virtual IP and Virtual MAC Ad
 If the Active Router fails, another router takes over the same Virtual IP and Virtual MAC Address. Therefore, end devices do not need to change their default gateway configuration.
 
 This is how HSRP provides First Hop Redundancy.
+
+# 16. Reference
+
+**Video:** Cisco CCNA Training Video 2025 | CCNA Full Playlist in Hindi 2025 | CCNA Video Day 25
+
+**Channel:** Networkers Guru
+
+**Link:** https://youtu.be/LMugCD8nO2A?si=wuBoySgzi6ZBz7TP
