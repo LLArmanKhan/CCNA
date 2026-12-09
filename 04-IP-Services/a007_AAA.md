@@ -334,3 +334,11 @@ This is an important CCNA concept.
 | AAA Server | Centralized authentication/authorization server |
 | Access-Accept | Request accepted |
 | Access-Reject | Request rejected |
+
+# 8. Reference
+
+**Video:** CCNA Course Video in Hindi 2025 | CCNA Playlist 2025 | CCNA | CCNA Training Video | CCNA Day 26
+
+**Channel:** Networkers Guru
+
+**Link:** https://youtu.be/m5KesbYZwmw?si=LmMNUq63l3iVYF9C
