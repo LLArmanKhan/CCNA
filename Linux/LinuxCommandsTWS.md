@@ -889,24 +889,6 @@ The `uname` command is used to display information about the operating system ke
 | `uname -m` | Displays the machine hardware architecture (e.g., x86_64). |
 | `uname -a` | Displays all available system information together. |
 
-**Example:**
-
-```bash
-uname
-uname -r
-uname -v
-uname -n
-uname -p
-uname -m
-uname -a
-```
-
-**Important:**
-- `uname -r` → Kernel release.
-- `uname -v` → Kernel version/build details.
-- `uname -n` → Hostname.
-- `uname -a` → All available information.
-
 ---
 
 ## 2. `whoami` – Current Logged-in Username
@@ -973,22 +955,7 @@ Here:
 - The timestamps represent their login times.
 - The IP addresses indicate their remote login sources.
 
-### C. Practical Example
-
-Suppose a team has 10 users who have access to a server.
-
-- 5 users are currently logged in.
-- 5 users are not currently logged in.
-
-If we execute:
-
-```bash
-who
-```
-
-It displays information about the currently logged-in sessions, not all 10 registered users.
-
-### D. Difference Between `who` and `whoami`
+### C. Difference Between `who` and `whoami`
 
 | `who` | `whoami` |
 |---|---|
@@ -1067,29 +1034,7 @@ The `id` command displays information about a user, including:
 3. Primary Group Name.
 4. Supplementary Groups and their IDs.
 
-### B. Understanding User and Group IDs
-
-**1. UID (User ID)**
-
-- Every Linux user is assigned a unique UID.
-- It is used by the operating system to identify users.
-
-**2. GID (Group ID)**
-
-- Every Linux group has a unique GID.
-- Groups help administrators manage permissions for multiple users.
-
-**3. Primary Group**
-
-- Every user has one primary group.
-- Files created by a user generally inherit that user's primary group as their owning group.
-
-**4. Supplementary Groups**
-
-- A user can belong to multiple supplementary groups.
-- These groups provide additional permissions and access to resources.
-
-### C. Example
+### B. Example
 
 ```bash
 id
@@ -1101,13 +1046,7 @@ Sample Output:
 uid=1000(ec2-user) gid=1000(ec2-user) groups=1000(ec2-user),10(wheel)
 ```
 
-Explanation:
-
-- `uid=1000(ec2-user)` → User ID and username.
-- `gid=1000(ec2-user)` → Primary Group ID and group name.
-- `groups=1000(ec2-user),10(wheel)` → All groups to which the user belongs.
-
-### D. Checking Another User's Information
+### C. Checking Another User's Information
 
 ```bash
 id username
@@ -1147,7 +1086,7 @@ A normal user cannot perform every administrative operation directly.
 
 Suppose a Linux system has 100 administrative commands that normally require root privileges.
 
-However, the root administrator wants to allow a particular group of users to execute only certain administrative commands.
+However, the root administrator wants to allow a particular group of users to execute administrative commands.
 
 Instead of sharing the root password with everyone, the administrator can configure `sudo` permissions.
 
@@ -1224,23 +1163,6 @@ For example, an administrator can configure:
 - Whether a password is required.
 
 **Important:** A user who belongs to the sudo or wheel group does not automatically gain permission to add or remove other users from that group. They need appropriate administrative privileges.
-
-### G. Executing Commands Using sudo
-
-Syntax:
-
-```bash
-sudo command
-```
-
-Examples:
-
-```bash
-sudo shutdown
-sudo reboot
-sudo dnf install package_name
-sudo useradd username
-```
 
 ---
 

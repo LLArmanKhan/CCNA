@@ -499,6 +499,12 @@
 
 - `groupadd` command is used to create a new group in a Linux system.
 - A group allows us to manage multiple users together and assign permissions collectively.
+- For example, the root user has administrative privileges. If the root user wants to grant certain privileges or permissions to multiple users, instead of assigning them individually, the root user can:
+  1. Create a group.
+  2. Add the required users to that group.
+  3. Assign the required permissions to that group.
+
+- This makes it easier to manage permissions for multiple users collectively.
 
 ## 3. `gpasswd` – Add Users to a Group
 
