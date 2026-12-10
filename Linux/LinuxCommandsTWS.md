@@ -11,7 +11,7 @@ It provides three main counts by default:
 3. Number of bytes.
 
 **Syntax:**
-```bash
+```bash    
 wc filename
 ```
 
