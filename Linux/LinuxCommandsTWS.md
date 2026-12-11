@@ -1,6 +1,6 @@
 # Linux Commands – Lecture 2
 
-## 1. `wc` – Word Count
+## 1. `wc` – Word Count 
 
 The `wc` command is used to count information from a file.
 
