@@ -2117,3 +2117,417 @@ mtr google.com
 
 ---
 
+# **Linux Networking Commands – nslookup, Telnet, Hostname, IP, iwconfig, whois, ARP and ifplugstatus**
+
+## **1.&#x20;**`nslookup`**&#x20;– Name Server Lookup**
+
+### **1. What is nslookup?**
+
+- `nslookup` stands for **Name Server Lookup**.
+- It is a networking command used to query DNS (Domain Name System) servers and retrieve DNS records associated with a domain name.
+- Its most common use is to resolve a domain name into an IP address.
+- For example, when we execute `nslookup google.com`, it queries a DNS server to find the IP address associated with `google.com`.
+
+**Example:**
+
+```
+nslookup google.com
+```
+
+### **2. Understanding nslookup Output**
+
+A typical output looks like this:
+
+```
+Server:         192.168.1.1
+Address:        192.168.1.1#53
+
+Non-authoritative answer:
+Name:   google.com
+Address: 142.250.190.14
+```
+
+**Explanation:**
+
+- `Server` – Displays the DNS server that answered our query (our local device dns mainly).
+- `Address` – Displays the IP address of that DNS server.
+- `#53` – Indicates the DNS port number (53).
+- `Name` – Displays the queried domain name.
+- `Address` under the answer – Displays the IP address associated with the domain.
+
+### **3. Important DNS Records**
+
+DNS does not map different website ports to different IP addresses. Instead, DNS stores different types of records.
+
+| DNS Record | Purpose                                           |
+| ---------- | ------------------------------------------------- |
+| `A`        | Maps a domain name to an IPv4 address.            |
+| `AAAA`     | Maps a domain name to an IPv6 address.            |
+| `MX`       | Specifies mail servers for a domain.              |
+| `NS`       | Specifies authoritative DNS servers for a domain. |
+| `CNAME`    | Creates an alias for another domain name.         |
+| `TXT`      | Stores text information associated with a domain. |
+
+
+### **4. Query Specific DNS Records**
+
+```
+nslookup -type=A google.com
+```
+
+Displays IPv4 records.
+
+```
+nslookup -type=AAAA google.com
+```
+
+Displays IPv6 records.
+
+```
+nslookup -type=MX google.com
+```
+
+Displays mail server records.
+
+```
+nslookup -type=NS google.com
+```
+
+Displays name server records.
+
+## **2.&#x20;**`telnet`**&#x20;– Test TCP Connectivity**
+
+### **1. What is Telnet?**
+
+- `telnet` stands for **Teletype Network**.
+- It is a networking protocol and command-line utility used for remote terminal access over a TCP connection.
+- Telnet traditionally uses TCP port `23`.
+- It can also be used to check whether a particular TCP port on a remote server is reachable.
+
+### **2. Practical Application of Telnet**
+
+Suppose we want to check whether our device can connect to Google's web server using HTTP on port `80`.
+
+- First, we can use `nslookup google.com` to resolve the domain name into an IP address.
+- Now, suppose we want to check whether Google's server is accepting TCP connections on port `80`.
+- We can use the `telnet` command to attempt a TCP connection to that particular port.
+
+### **3. Basic Syntax**
+
+```
+telnet hostname_or_ip port_number
+```
+
+**Example 1:**
+
+```
+telnet google.com 80
+```
+
+- Attempts to establish a TCP connection with Google's server on port `80`.
+- If the connection is successful, it indicates that the TCP connection to that destination port was established.
+
+**Example 2:**
+
+```
+telnet google.com 443
+```
+
+\- Attempts to establish a TCP connection to port `443`.
+
+### **4. Important Points**
+
+- Telnet uses TCP port `23` by default for remote terminal access.
+- When we specify another port, such as `80` or `443`, we are using Telnet as a TCP connectivity-testing client.
+- Telnet does not tell us which IP address is assigned to a particular port.
+- It resolves the hostname (if necessary) and attempts a TCP connection to the specified destination port.
+- Telnet is insecure for remote administration because it transmits data, including credentials, without encryption.
+- SSH is preferred for secure remote access.
+
+**Remember:**
+
+- `nslookup` → Resolves domain names into IP addresses.
+- `telnet` → Tests whether a TCP connection can be established to a particular port.
+
+## **3.&#x20;**`hostname`**&#x20;– Display System Hostname**
+
+### **1. What is hostname?**
+
+- `hostname` command is used to display or configure the hostname of a Linux machine.
+- A hostname is a name assigned to a device or server for identification within a network.
+- Instead of identifying every server only by its IP address, we can assign hostnames to make identification and management easier.
+- For example, in a large infrastructure environment such as AWS, servers and other machines can have hostnames to help administrators identify them.
+
+### **2. Basic Syntax**
+
+```
+hostname
+```
+
+\- Displays the hostname of the current Linux machine.
+
+**Example:**
+
+```
+ubuntu-server
+```
+
+## **4.&#x20;**`ip`**&#x20;– Network Configuration and Management**
+
+### **1. What is ip?**
+
+- `ip` is a Linux networking command used to view and manage network interfaces, IP addresses, routing tables and network-related configurations.
+- It is part of the **iproute2** utility package.
+- It is the modern and more feature-rich alternative to older tools such as `ifconfig` and `route`.
+- It provides information about IP addresses assigned to network interfaces on our device.
+
+### **2. Basic Syntax**
+
+```
+ip [options] object command
+```
+
+### **3. Important Points**
+
+- `ip addr` → IP address information.
+- `ip link` → Network interface information.
+- `ip route` → Routing table information.
+- `ip neigh` → Neighbour and ARP-related information.
+
+## **5.&#x20;**`iwconfig`**&#x20;– Wireless Interface Configuration**
+
+### **1. What is iwconfig?**
+
+- `iwconfig` is a Linux networking command used to view and configure wireless network interfaces.
+- It provides information about Wi-Fi interfaces and their wireless-specific parameters.
+- It is associated with the older Wireless Extensions interface.
+
+### **2. Basic Syntax**
+
+```
+iwconfig
+```
+
+\- Displays wireless configuration information for available wireless interfaces.
+
+### **3. Information Displayed by iwconfig**
+
+It can display:
+
+1. Wireless interface name.
+2. Wireless mode (Managed, Master, etc.).
+3. ESSID (Wireless Network Name).
+4. Access Point MAC address.
+5. Frequency and channel.
+6. Signal quality.
+7. Bit rate.
+
+**Example:**
+
+```
+iwconfig wlan0
+```
+
+\- Displays wireless configuration information for the `wlan0` interface.
+
+### **4. Important Clarification**
+
+- `iwconfig` does not generally show all devices connected to our Wi-Fi network.
+- It shows wireless configuration and connection information about our own wireless interface.
+- If we want to inspect stations connected to a wireless access point that we administer, tools such as `iw` can provide station information.
+
+**Modern alternative:**
+
+```
+iw dev
+```
+
+\- Displays wireless devices and their interfaces.
+
+```
+iw dev wlan0 link
+```
+
+\- Displays the current wireless link information for `wlan0`.
+
+**Remember:** `iwconfig` is for wireless interface information, not for listing every device connected to our Wi-Fi network.
+
+## **6.&#x20;**`whois`**&#x20;– Domain Registration Information**
+
+### **1. What is whois?**
+
+- `whois` is a command-line utility used to retrieve registration-related information about domain names and IP address ranges.
+- It queries WHOIS services to obtain publicly available registration information.
+- It helps us find information such as:
+  1. Domain registrar.
+  2. Domain registration date.
+  3. Domain expiration date, when available.
+  4. Registrant or organization information, when publicly available.
+  5. Name servers associated with the domain.
+
+### **2. Basic Syntax**
+
+```
+whois domain_name
+```
+
+**Example:**
+
+```
+whois google.com
+```
+
+\- Displays available WHOIS registration information for `google.com`.
+
+### **3. Important Points**
+
+- WHOIS information can help us investigate domain ownership and registration details.
+- Some registrant information may be hidden due to privacy protection.
+- Not all WHOIS servers provide every registration detail.
+- Modern domain registration systems also use RDAP (Registration Data Access Protocol), which is increasingly replacing traditional WHOIS services.
+
+## **7.&#x20;**`arp`**&#x20;– Address Resolution Protocol**
+
+### **1. What is ARP?**
+
+- ARP stands for **Address Resolution Protocol**.
+- It is used in IPv4 networks to resolve an IP address into its corresponding MAC address on a local network.
+- When a device wants to communicate with another device on the same local network, it needs the destination device's MAC address.
+- ARP helps our device discover that MAC address.
+
+### **2. Practical Example**
+
+Suppose we have two devices connected to the same LAN:
+
+- Device A: `192.168.1.10`
+- Device B: `192.168.1.20`
+
+Now, suppose Device A wants to communicate with Device B.
+
+1. Device A knows the IP address of Device B.
+2. However, it needs Device B's MAC address to send the Ethernet frame.
+3. Device A sends an ARP Request asking which device owns `192.168.1.20`.
+4. Device B responds with its MAC address.
+5. Device A stores this mapping in its ARP cache.
+
+### **3. Basic Syntax**
+
+```
+arp
+```
+
+\- Displays the ARP table maintained by the system.
+
+**Example:**
+
+```
+arp -a
+```
+
+\- Displays available ARP table entries.
+
+### **4. Important Points**
+
+- ARP resolves IPv4 addresses into MAC addresses on the local network.
+- It maintains IP-to-MAC mappings in an ARP cache.
+- ARP is used for local IPv4 communication.
+- When the destination is outside our local network, our device generally resolves the MAC address of its default gateway rather than the remote destination's MAC address.
+- ARP does not perform IPv6 address resolution; IPv6 uses Neighbor Discovery Protocol (NDP).
+
+**Modern alternative:**
+
+```
+ip neigh
+```
+
+\- Displays neighbour table entries, including IPv4 ARP and IPv6 neighbour information.
+
+## **8.&#x20;**`ifplugstatus`**&#x20;– Check Network Interface Connection Status**
+
+### **1. What is ifplugstatus?**
+
+- `ifplugstatus` is a Linux command used to check whether a network interface has a physical network connection (link) or not.
+- It is commonly used to check Ethernet cable connectivity.
+- It helps determine whether a network interface detects a connected network cable or carrier signal.
+- It is particularly useful for troubleshooting physical network connectivity.
+
+### **2. Basic Syntax**
+
+```
+ifplugstatus
+```
+
+\- Displays the connection status of available network interfaces.
+
+**Example:**
+
+```
+ifplugstatus eth0
+```
+
+\- Checks the connection status of the `eth0` network interface.
+
+### **3. Possible Output**
+
+| Status               | Meaning                                 |
+| -------------------- | --------------------------------------- |
+| `link beat detected` | Physical network link is detected.      |
+| `unplugged`          | No physical network link is detected.   |
+| `unknown`            | Connection status cannot be determined. |
+
+### **4. Important Points**
+
+- It is useful for checking Ethernet cable connectivity.
+- It helps identify whether a physical network interface detects a link.
+- It does not guarantee that the interface has a valid IP address or Internet connectivity.
+- It is primarily intended for physical network interfaces; virtual interfaces such as Docker bridges generally do not have a physical cable connection to detect.
+- The command may require installing the `ifplugd` package, depending on the Linux distribution.
+
+**Modern alternative:**
+
+```
+ip link
+```
+
+- Displays network interface states.
+- Look for `LOWER_UP` to identify whether the physical link layer is operational, where applicable.
+
+## **9. Quick Revision – All Commands**
+
+| Command        | Full Form / Meaning              | Primary Purpose                                           |
+| -------------- | -------------------------------- | --------------------------------------------------------- |
+| `nslookup`     | Name Server Lookup               | Resolves domain names and queries DNS records.            |
+| `telnet`       | Teletype Network                 | Remote terminal access and TCP port connectivity testing. |
+| `hostname`     | Hostname                         | Displays the machine's hostname.                          |
+| `ip`           | IP utility                       | Manages IP addresses, interfaces and routing.             |
+| `iwconfig`     | Wireless Interface Configuration | Displays and configures wireless interfaces.              |
+| `whois`        | WHOIS lookup                     | Retrieves domain and IP registration information.         |
+| `arp`          | Address Resolution Protocol      | Displays IPv4-to-MAC address mappings.                    |
+| `ifplugstatus` | Interface Plug Status            | Checks physical network link connectivity.                |
+
+## **10. Important Differences to Remember**
+
+| If you want to...                                | Use                    |
+| ------------------------------------------------ | ---------------------- |
+| Find the IP address of a domain                  | `nslookup`             |
+| Check whether a particular TCP port is reachable | `telnet`               |
+| Find your machine's hostname                     | `hostname`             |
+| View your machine's IP addresses                 | `ip addr`              |
+| View physical and virtual network interfaces     | `ip link`              |
+| View wireless interface information              | `iwconfig`             |
+| Find domain registration information             | `whois`                |
+| View IP-to-MAC address mappings                  | `arp -a` or `ip neigh` |
+| Check whether an Ethernet cable is connected     | `ifplugstatus`         |
+
+**A few important CCNA/Linux concepts:**
+
+1. DNS resolves domain names into IP addresses; it does not map HTTP/HTTPS ports to separate IP addresses.
+2. Telnet can test TCP connectivity, but SSH should be used for secure remote administration.
+3. `ip` is the modern replacement for older commands such as `ifconfig` and `route`.
+4. ARP resolves IPv4 addresses into MAC addresses on the local network.
+5. Physical link connectivity, IP connectivity and application connectivity are three different things.
+
+These distinctions are especially important when troubleshooting networking problems in Linux and data-center environments.
+
+---
+
