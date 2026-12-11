@@ -817,8 +817,8 @@ Displays a summary of memory-related and other system statistics.
 | `ps` | Displays processes associated with the current terminal. |
 | `ps aux` | Displays processes across the system. |
 | `top` | Monitors running processes in real time. |
-| `kill PID` | Requests graceful termination of a process. |
-| `kill -9 PID` | Forcefully terminates a process. |
+| `kill PID` | Requests graceful termination of a process (sigterm). |
+| `kill -9 PID` | Forcefully terminates a process (sigkill). |
 | `free` | Displays RAM and swap memory utilization. |
 | `free -h` | Displays memory information in human-readable format. |
 | `fuser filename` | Identifies processes using a file. |
@@ -1411,3 +1411,709 @@ The administrator can use this command to set a new password for the specified u
 | `dnf list` | Lists package information. |
 | `dnf check-update` | Checks available package updates. |
 | `passwd` | Changes or sets a password. |
+
+---
+
+## **3.&#x20;**`umask`**&#x20;– Set Default File and Directory Permissions**
+
+### **1. What is umask?**
+
+- `umask` stands for **User File Creation Mode Mask**.
+- `umask` is a value that determines the default permissions assigned to newly created files and directories in a Linux system.
+- Whenever a user creates a new file or directory, the `umask` value determines which permissions will be restricted for:
+  1. Owner (User)
+  2. Group
+  3. Others
+- Different users on the same Linux system can have different `umask` values.
+
+### **2. Example:&#x20;**`umask 0022`
+
+- Suppose a user's `umask` value is `0022`.
+- Whenever that user creates a new file, the default permissions will be:
+
+| Permission Category | Permission           |
+| ------------------- | -------------------- |
+| Owner (User)        | Read + Write (`rw-`) |
+| Group               | Read (`r--`)         |
+| Others              | Read (`r--`)         |
+
+\- Therefore, the resulting file permission will be `644` (`rw-r--r--`).
+
+**Important:** Linux uses different default permission bases for files and directories:
+
+- Files: `666` (Read + Write for everyone).
+- Directories: `777` (Read + Write + Execute for everyone).
+
+For `umask 0022`:
+
+| Type      | Default Permission | umask | Final Permission |
+| --------- | ------------------ | ----- | ---------------- |
+| File      | 666                | 022   | 644              |
+| Directory | 777                | 022   | 755              |
+
+### **3. Important Points**
+
+- The `umask` value can be different for different users on the same Linux system.
+- Changing the `umask` value changes the default permissions of newly created files and directories.
+- `umask` does not directly assign permissions; it **removes/restricts permissions** from the default permission values.
+- Existing files and directories are not affected when the `umask` value is changed.
+
+### **4. Commands**
+
+```
+umask       # Display the current umask value
+umask 0022  # Set the umask value to 0022
+```
+
+**Remember:** `umask` determines the default permissions of newly created files and directories by restricting specific permissions.
+
+---
+
+In Linux, both `tar`**&#x20;and&#x20;**`zip`**&#x20;are used to combine multiple files and directories into a single archive**, but they work differently.
+
+## **1. What is TAR?**
+
+`tar` stands for **Tape Archive**.
+
+- It combines multiple files and directories into a single archive file.
+- By default, `tar` does **not compress** the files; it only archives them.
+- It is commonly used for backups and transferring directories in Linux.
+- Compression can be added using tools like gzip or bzip2.
+
+**Example:**
+
+```
+tar -cvf backup.tar folder/
+```
+
+Here:
+
+- `c` – Create a new archive.
+- `v` – Verbose (display files being processed).
+- `f` – Specify the archive filename.
+
+To extract:
+
+```
+tar -xvf backup.tar
+```
+
+## **2. What is ZIP?**
+
+`zip` is an archiving and compression utility.
+
+- It combines multiple files and directories into a single archive.
+- It also compresses the files to reduce their size.
+- It is commonly used for file sharing and cross-platform compatibility.
+- ZIP files can be easily opened in Windows, Linux, and macOS.
+
+**Example:**
+
+```
+zip -r backup.zip folder/
+```
+
+Here:
+
+\- `r` – Recursively include files and subdirectories.
+
+To extract:
+
+```
+unzip backup.zip
+```
+
+## **3. TAR vs ZIP – Difference**
+
+| Feature               | TAR                        | ZIP              |
+| --------------------- | -------------------------- | ---------------- |
+| Full form             | Tape Archive               | Zip Archive      |
+| Archiving             | Yes                        | Yes              |
+| Compression           | No, by default             | Yes, by default  |
+| File extension        | `.tar`                     | `.zip`           |
+| Linux usage           | Very common                | Common           |
+| Windows compatibility | Requires suitable software | Widely supported |
+| Directory support     | Yes                        | Yes, using `-r`  |
+
+## **4. Important TAR Variations**
+
+TAR can be combined with compression utilities.
+
+| Extension  | Meaning                      |
+| ---------- | ---------------------------- |
+| `.tar`     | Archive only, no compression |
+| `.tar.gz`  | TAR + GZIP compression       |
+| `.tar.bz2` | TAR + BZIP2 compression      |
+| `.tar.xz`  | TAR + XZ compression         |
+
+Examples:
+
+**Create TAR.GZ:**
+
+```
+tar -czvf backup.tar.gz folder/
+```
+
+**Extract TAR.GZ:**
+
+```
+tar -xzvf backup.tar.gz
+```
+
+## **5. Quick Revision**
+
+Remember these three points:
+
+1. **TAR:** Combines multiple files into one archive but does not compress by default.
+2. **ZIP:** Combines and compresses files into one archive.
+3. **TAR.GZ:** First creates a TAR archive and then compresses it using GZIP.
+
+Important for Linux
+
+**The key difference:** TAR is primarily an archiving tool, whereas ZIP performs both archiving and compression.
+
+---
+
+# **Linux File Transfer Commands – SCP and Rsync**
+
+## **1.&#x20;**`scp`**&#x20;– Secure Copy**
+
+### **1. What is SCP?**
+
+- `scp` stands for **Secure Copy Protocol**.
+- It is used to securely copy files and directories from one device to another device or from one server to another server.
+- It uses SSH (Secure Shell) for secure communication between devices.
+- We can use SCP to transfer:
+  1. Files from a local device to a remote server.
+  2. Files from a remote server to a local device.
+  3. Files between two remote servers.
+
+### **2. Basic Syntax**
+
+```
+scp options source destination
+```
+
+### **3. Copy Files from Local Device to Remote Server**
+
+- Let's say we want to send files from our local device to a remote server.
+- To access the server using SSH key-based authentication, we need the appropriate private key on our local device.
+- We use the `-i` option to specify the identity file (private key).
+
+**Syntax:**
+
+```
+scp -i /path/to/private_key source destination
+```
+
+### **4. Important Points**
+
+- SCP uses SSH for secure file transfer.
+- The private key is stored on the local device and is used for authentication.
+- SCP copies files and directories but does not continuously synchronize them.
+- If we modify the original file after transferring it, the copied file will not automatically update.
+
+## **2.&#x20;**`rsync`**&#x20;– Remote Synchronization**
+
+### **1. What is Rsync?**
+
+- `rsync` is a command used to synchronize files and directories between two different locations.
+- For example, suppose we have a file on our local device and want to copy it to another device.
+- After copying, if we make changes to the original file, we can run `rsync` again to synchronize those changes with the destination.
+- It efficiently transfers differences between files instead of unnecessarily transferring all unchanged data.
+- It can synchronize files:
+  1. On the same machine.
+  2. Between two different Linux machines.
+  3. Between a local device and a remote server.
+
+### **2. Basic Syntax**
+
+```
+rsync options source destination
+```
+
+### **3. Synchronize Files from Local Device to Remote Server**
+
+- Similar to SCP, we can use SSH authentication with a private key when synchronizing files with a remote server.
+- However, unlike SCP, `rsync` uses the `-e` option to specify the remote shell (SSH) and its authentication options.
+
+**Syntax:**
+
+```
+rsync -e "ssh -i /path/to/private_key" options source destination
+```
+
+**Explanation:**
+
+- `rsync` – Synchronization command.
+- `-e` – Specifies the remote shell to use.
+- `ssh -i` – Uses SSH with the specified private key.
+- `~/.ssh/mykey.pem` – Path of the private key on our local device.
+- `-a` – Archive mode; preserves important file attributes.
+- `-v` – Verbose mode; displays detailed information about the transfer.
+- `-z` – Compresses data during transfer.
+- `notes.txt` – Source file.
+- `ubuntu@192.168.1.100` – Remote server's username and IP address.
+- `/home/ubuntu/` – Destination directory on the remote server.
+
+### **4. Important Points**
+
+- `rsync` can copy and synchronize files and directories.
+- It transfers only the required changes whenever possible.
+- We need to run `rsync` again to synchronize subsequent changes; it does not automatically update files continuously in the background.
+- It supports local as well as remote synchronization.
+
+## **3. Difference Between SCP and Rsync**
+
+| Feature              | SCP                                         | Rsync                                    |
+| -------------------- | ------------------------------------------- | ---------------------------------------- |
+| Full form            | Secure Copy Protocol                        | Remote Synchronization                   |
+| Primary purpose      | Copy files and directories                  | Synchronize files and directories        |
+| SSH support          | Yes, built-in                               | Yes, through SSH                         |
+| Incremental transfer | No                                          | Yes                                      |
+| Compression          | Not directly configurable like rsync's `-z` | Supports `-z`                            |
+| Repeated updates     | Copies files again                          | Transfers required changes when possible |
+| Local transfer       | Yes                                         | Yes                                      |
+
+## **4. Quick Revision**
+
+- **SCP:** Used to securely copy files and directories from one device to another.
+- **Rsync:** Used to copy and synchronize files and directories efficiently.
+- **SCP&#x20;**`-i`**:** Specifies the private key (identity file).
+- **Rsync&#x20;**`-e`**:** Specifies the remote shell, such as SSH.
+- **Rsync&#x20;**`-a`**:** Archive mode.
+- **Rsync&#x20;**`-v`**:** Verbose mode.
+- **Rsync&#x20;**`-z`**:** Compresses data during transfer.
+
+---
+
+# **Linux Networking Commands – Ping and Netstat**
+
+## **1.&#x20;**`ping`**&#x20;– Check Network Connectivity**
+
+### **1. What is ping?**
+
+- `ping` command is used to check network connectivity between two devices over a network.
+- It helps us determine whether our local machine can reach a remote server or website.
+- For example, if we execute `ping google.com`, we are checking whether our machine can reach Google's server and whether it responds to our connectivity requests.
+- It works by sending **ICMP Echo Request** packets to the destination and waiting for **ICMP Echo Reply** packets.
+
+### **2. Basic Syntax**
+
+```
+ping website_name
+```
+
+**Example:**
+
+```
+ping google.com
+```
+
+- This command sends ICMP Echo Request packets to Google's server.
+- If we receive ICMP Echo Reply packets, it indicates that the destination is responding.
+
+### **3. Important Points**
+
+- `ping` is used for basic network connectivity testing.
+- It helps identify whether a remote device or server is reachable.
+- It also displays Round Trip Time (RTT), which tells us how much time a packet takes to travel to the destination and back.
+- A successful ping does not guarantee that the website itself is working properly. It only indicates that the destination is responding to ICMP requests.
+- Similarly, a failed ping does not necessarily mean the server is down because ICMP traffic may be blocked by a firewall.
+
+## **2.&#x20;**`netstat`**&#x20;– Network Statistics**
+
+### **1. What is netstat?**
+
+- `netstat` stands for **Network Statistics**.
+- It is a Linux networking command used to display information about network connections, listening ports, routing tables and network statistics.
+- It helps us understand which TCP/UDP connections are active, which ports are listening and which processes are associated with network connections.
+
+### **2. Practical Scenario – Understanding the Use of netstat**
+
+Suppose there is a website that we are unable to use.
+
+1. First, we use the `ping` command to check whether we can reach the website's server.
+2. The ping command is successful, which indicates that the server is responding to ICMP requests.
+3. However, we are still unable to use the website.
+4. We investigate further and discover that the website requires a particular port, for example, `12345`.
+5. We check our machine's network connections and listening ports using `netstat`.
+6. We discover that a particular process is already using the port we need.
+7. After investigating the process and resolving the port conflict, we try accessing the website again.
+
+**Important clarification:** A port being occupied does not automatically mean it is causing the website issue. Also, a local port conflict generally needs to be investigated on the machine where the application is running. `netstat` helps us identify the process and its associated port.
+
+### **3. Important netstat Options**
+
+| Option | Description                                                          |
+| ------ | -------------------------------------------------------------------- |
+| `-t`   | Displays TCP connections.                                            |
+| `-u`   | Displays UDP connections.                                            |
+| `-l`   | Displays only listening sockets.                                     |
+| `-a`   | Displays all connections and listening sockets.                      |
+| `-p`   | Displays the PID and program name associated with a connection.      |
+| `-e`   | Displays extended information, including user and inode information. |
+| `-n`   | Displays IP addresses and port numbers in numerical format.          |
+| `-r`   | Displays the routing table.                                          |
+| `-i`   | Displays network interface statistics.                               |
+
+### **4. Examples of netstat Commands**
+
+**1. Display network connections**
+
+```
+netstat
+```
+
+\- Displays active network connections and their associated information.
+
+**2. Display TCP connections**
+
+```
+netstat -t
+```
+
+\- Displays TCP connections.
+
+**3. Display UDP connections**
+
+```
+netstat -u
+```
+
+\- Displays UDP connections.
+
+**4. Display listening connections**
+
+```
+netstat -l
+```
+
+\- Displays sockets that are in the listening state.
+
+**5. Display listening TCP connections**
+
+```
+netstat -tl
+```
+
+\- Displays only TCP sockets that are in the listening state.
+
+**6. Display extended information**
+
+```
+netstat -e
+```
+
+\- Displays extended information about network connections, including user and inode details.
+
+**7. Display process information**
+
+```
+netstat -p
+```
+
+\- Displays the Process ID (PID) and program name associated with network connections, where permitted. 
+
+**8. Display listening TCP connections with extended and process information**
+
+```
+netstat -tlep
+```
+
+- `-t` → TCP connections.
+- `-l` → Listening connections.
+- `-e` → Extended information, including inode.
+- `-p` → Process ID and program name.
+
+This command helps us identify which processes are associated with listening TCP ports.
+
+**9. Display routing table**
+
+```
+netstat -r
+```
+
+### **5. Understanding Local Address and Foreign Address**
+
+When we execute `netstat`, we get information about local and foreign addresses.
+
+| Field            | Meaning                                                                 |
+| ---------------- | ----------------------------------------------------------------------- |
+| Local Address    | IP address and port number of our local machine.                        |
+| Foreign Address  | IP address and port number of the remote device.                        |
+| State            | Current state of the TCP connection.                                    |
+| PID/Program Name | Process ID and program associated with the connection (when displayed). |
+
+**Example:**
+
+```
+Proto  Local Address       Foreign Address      State
+tcp    192.168.1.10:5000   142.250.190.14:443   ESTABLISHED
+```
+
+- `192.168.1.10` → Local machine's IP address.
+- `5000` → Local port number.
+- `142.250.190.14` → Remote server's IP address.
+- `443` → Remote server's port number.
+- `ESTABLISHED` → TCP connection is established.
+
+**Important:** `-e` does not display the PID. The `-p` option displays the PID and program name. The local and foreign addresses are displayed in the normal connection output.
+
+### **6. Using netstat with grep**
+
+Suppose we want to find which process or connection is associated with a particular IP address or port number.
+
+We can combine `netstat` with the `grep` command.
+
+**Syntax:**
+
+```
+netstat -putan | grep port_or_ip
+```
+
+**Example 1: Search for a particular port**
+
+```
+netstat -putan | grep 8080
+```
+
+\- Displays matching TCP/UDP network entries containing port `8080`.
+
+**Example 2: Search for a particular IP address**
+
+```
+netstat -putan | grep 192.168.1.10
+```
+
+\- Displays matching network entries containing the specified IP address.
+
+### **7. Understanding&#x20;**`netstat -putan`
+
+```
+netstat -putan
+```
+
+| Option | Meaning                                             |
+| ------ | --------------------------------------------------- |
+| `-p`   | Displays process ID and program name.               |
+| `-u`   | Displays UDP connections.                           |
+| `-t`   | Displays TCP connections.                           |
+| `-a`   | Displays all connections and listening sockets.     |
+| `-n`   | Displays IP addresses and port numbers numerically. |
+
+\- By combining these options, we can view TCP and UDP connections, their port numbers, and associated processes.
+
+**Note:** `grep` performs a text search on the command output. It does not specifically understand port numbers or process IDs.
+
+## **3. Quick Revision**
+
+| Command                        | Purpose                                                                |
+| ------------------------------ | ---------------------------------------------------------------------- |
+| `ping google.com`              | Checks connectivity to Google.                                         |
+| `netstat`                      | Displays network connection information.                               |
+| `netstat -t`                   | Displays TCP connections.                                              |
+| `netstat -u`                   | Displays UDP connections.                                              |
+| `netstat -l`                   | Displays listening sockets.                                            |
+| `netstat -p`                   | Displays process information.                                          |
+| `netstat -e`                   | Displays extended information.                                         |
+| `netstat -tlep`                | Displays listening TCP sockets with extended and process information.  |
+| `netstat -putan`               | Displays all TCP/UDP connections numerically with process information. |
+| `netstat -putan \\| grep 8080` | Searches network entries containing port 8080.                         |
+
+**Important distinction:**
+
+- `ping` → Checks whether a remote device is reachable.
+- `netstat` → Helps us understand network connections, ports and associated processes.
+
+**Modern alternative:** `ss` is preferred over `netstat` on most modern Linux distributions. For example:
+
+```
+ss -tulpn
+```
+
+Displays listening TCP/UDP sockets with process information.
+
+---
+
+# **Linux Networking Commands – Ifconfig, Traceroute, Tracepath and MTR**
+
+## **1.&#x20;**`ifconfig`**&#x20;– Interface Configuration**
+
+### **1. What is ifconfig?**
+
+- `ifconfig` stands for **Interface Configuration**.
+- It is a Linux networking command used to view and configure network interfaces.
+- Basically, it provides information about the network interfaces available on our Linux machine.
+- Network interfaces are broadly of two types:
+  1. Physical Network Interfaces.
+  2. Virtual Network Interfaces.
+
+### **2. Types of Network Interfaces**
+
+**A. Physical Network Interfaces**
+
+- Physical network interfaces are associated with the actual network hardware (NIC – Network Interface Card) installed in our device.
+- For example, an Ethernet port or a Wi-Fi adapter.
+- These interfaces allow our device to communicate with other devices over a network.
+
+**B. Virtual Network Interfaces**
+
+- Virtual network interfaces are software-created network interfaces that do not require a separate physical NIC.
+- For example, when we install Docker, it creates a virtual bridge interface called `docker0` by default (in a typical Linux Docker Engine configuration).
+- This virtual bridge allows containers to communicate with each other and with external networks.
+
+### **3. Information Displayed by ifconfig**
+
+`ifconfig` provides various details about network interfaces, such as:
+
+1. **IP Address:** The IP address assigned to the network interface.
+2. **MAC Address:** The hardware address associated with the interface.
+3. **Netmask:** Determines which portion of the IP address represents the network and which portion represents the host.
+4. **Broadcast Address:** The address used to communicate with all devices on a particular IPv4 subnet.
+5. **Interface Status:** Indicates whether the interface is active or inactive.
+6. **Packet Statistics:** Displays information about transmitted and received packets.
+
+### **4. Commands**
+
+```
+ifconfig
+```
+
+Displays information about active network interfaces.
+
+```
+ifconfig -a
+```
+
+Displays information about all network interfaces, including inactive ones.
+
+## **2.&#x20;**`traceroute`**&#x20;– Trace the Network Path**
+
+### **1. What is traceroute?**
+
+- `traceroute` is a networking command used to identify the network path taken by packets from a source device to a destination device.
+- It helps us understand which routers or network hops our packets pass through while travelling towards the destination.
+- For example, when we send packets from our local machine to Google, `traceroute` helps us identify the intermediate routers through which the packets travel.
+
+### **2. Why Do We Use traceroute?**
+
+Suppose we are unable to access a particular website.
+
+We can use `traceroute` to:
+
+1. Identify the intermediate routers between our device and the destination.
+2. Understand how many network hops are involved.
+3. Identify where delays are occurring along the route.
+4. Investigate possible packet loss or network connectivity issues.
+
+**Example:**
+
+```
+traceroute google.com
+```
+
+\- Displays the network path from our machine to Google's server.
+
+### **3. Important Points**
+
+- `traceroute` works by manipulating the TTL (Time To Live) value of outgoing packets.
+- Each router decreases the TTL value by 1.
+- When the TTL reaches zero, the router may send an ICMP Time Exceeded message back to the source.
+- By increasing the TTL gradually, `traceroute` identifies intermediate network hops.
+- Depending on the implementation and options, it can use UDP, ICMP or TCP probes.
+- On Linux, some probing methods may require elevated privileges or specific capabilities.
+
+## **4.&#x20;**`tracepath`**&#x20;– Trace Network Path**
+
+### **1. What is tracepath?**
+
+- `tracepath` is a Linux networking command used to identify the network path between a source device and a destination.
+- Its primary objective is similar to `traceroute`.
+- It helps identify intermediate network hops and can also discover Path MTU (Maximum Transmission Unit) information.
+- Unlike traditional `traceroute` implementations, `tracepath` generally does not require root privileges.
+
+**Example:**
+
+```
+tracepath google.com
+```
+
+### **2. Important Points**
+
+- `tracepath` uses UDP probes and ICMP responses to discover network hops.
+- It generally works without root privileges.
+- It can help identify Path MTU-related issues.
+- Its main objective is similar to `traceroute`, but their implementations and features differ.
+
+## **5.&#x20;**`mtr`**&#x20;– My Traceroute**
+
+### **1. What is MTR?**
+
+- `mtr` stands for **My Traceroute**.
+- It combines the functionality of `ping` and `traceroute` into a single networking utility.
+- It continuously sends probes to the destination and displays information about intermediate network hops.
+- It helps us monitor network connectivity and investigate latency and packet loss along the route.
+
+### **2. Why Do We Use MTR?**
+
+Suppose we want to check connectivity to Google.
+
+- `ping` tells us whether the destination is responding and displays latency.
+- `traceroute` tells us which intermediate routers our packets pass through.
+- `mtr` combines both capabilities and continuously monitors the route.
+
+**Example:**
+
+```
+mtr google.com
+```
+
+\- Displays intermediate network hops and continuously updates network statistics.
+
+### **3. Important Information Displayed by MTR**
+
+| Information | Meaning                                               |
+| ----------- | ----------------------------------------------------- |
+| Host        | IP address or hostname of the network hop.            |
+| Loss%       | Percentage of probes that did not receive a response. |
+| Snt         | Number of probes sent.                                |
+| Last        | Latency of the most recent response.                  |
+| Avg         | Average latency.                                      |
+| Best        | Lowest recorded latency.                              |
+| Wrst        | Highest recorded latency.                             |
+| StDev       | Standard deviation of latency.                        |
+
+**Important:** Packet loss shown at an intermediate router does not always mean that router is dropping forwarded traffic. Some routers limit or deprioritize responses to diagnostic probes.
+
+## **6. Comparison – traceroute, tracepath and MTR**
+
+| Feature                | traceroute             | tracepath              | MTR                                        |
+| ---------------------- | ---------------------- | ---------------------- | ------------------------------------------ |
+| Main Purpose           | Trace network path     | Trace network path     | Continuously monitor network path          |
+| Shows Network Hops     | Yes                    | Yes                    | Yes                                        |
+| Latency Information    | Yes                    | Yes                    | Yes                                        |
+| Continuous Monitoring  | No, by default         | No, by default         | Yes                                        |
+| Packet Loss Statistics | Limited                | Limited                | Yes                                        |
+| Root Privileges        | Depends on method      | Generally not required | Depends on method and permissions          |
+| Additional Feature     | Multiple probe methods | Path MTU discovery     | Combines ping and traceroute functionality |
+
+## **7. Quick Revision**
+
+| Command      | Purpose                                                               |
+| ------------ | --------------------------------------------------------------------- |
+| `ifconfig`   | Displays and configures network interfaces.                           |
+| `ip addr`    | Modern alternative to ifconfig for IP information.                    |
+| `traceroute` | Identifies the network path from source to destination.               |
+| `tracepath`  | Traces network hops and discovers Path MTU.                           |
+| `mtr`        | Combines ping and traceroute functionality for continuous monitoring. |
+
+**Remember these basic concepts:**
+
+- `ifconfig` → Network interface information.
+- `traceroute` → Which routers does my packet pass through?
+- `tracepath` → Network path + Path MTU information.
+- `mtr` → Network path + continuous latency and packet-loss monitoring.
+
+---
+

@@ -1177,3 +1177,398 @@ sudo chgrp developers directory1
 | `chown` | Change file owner |
 | `chgrp` | Change group owner |
 | `chmod g+s directory` | Enable SGID on a directory |
+
+---
+
+## **3.&#x20;**`umask`**&#x20;– Set Default File and Directory Permissions**
+
+### **1. What is umask?**
+
+- `umask` stands for **User File Creation Mode Mask**.
+- `umask` is a value that determines the default permissions assigned to newly created files and directories in a Linux system.
+- Whenever a user creates a new file or directory, the `umask` value determines which permissions will be restricted for:
+  1. Owner (User)
+  2. Group
+  3. Others
+- Different users on the same Linux system can have different `umask` values.
+
+### **2. Example:&#x20;**`umask 0022`
+
+- Suppose a user's `umask` value is `0022`.
+- Whenever that user creates a new file, the default permissions will be:
+
+| Permission Category | Permission           |
+| ------------------- | -------------------- |
+| Owner (User)        | Read + Write (`rw-`) |
+| Group               | Read (`r--`)         |
+| Others              | Read (`r--`)         |
+
+\- Therefore, the resulting file permission will be `644` (`rw-r--r--`).
+
+**Important:** Linux uses different default permission bases for files and directories:
+
+- Files: `666` (Read + Write for everyone).
+- Directories: `777` (Read + Write + Execute for everyone).
+
+For `umask 0022`:
+
+| Type      | Default Permission | umask | Final Permission |
+| --------- | ------------------ | ----- | ---------------- |
+| File      | 666                | 022   | 644              |
+| Directory | 777                | 022   | 755              |
+
+### **3. Important Points**
+
+- The `umask` value can be different for different users on the same Linux system.
+- Changing the `umask` value changes the default permissions of newly created files and directories.
+- `umask` does not directly assign permissions; it **removes/restricts permissions** from the default permission values.
+- Existing files and directories are not affected when the `umask` value is changed.
+
+### **4. Commands**
+
+```
+umask       # Display the current umask value
+umask 0022  # Set the umask value to 0022
+```
+
+**Remember:** `umask` determines the default permissions of newly created files and directories by restricting specific permissions.
+
+---
+
+# **Linux File Archiving, Compression and Transfer Commands**
+
+## **1.&#x20;**`tar`**&#x20;– Combine Multiple Files into a Single Archive**
+
+- `tar` command is used to combine multiple files and directories into a single archive file.
+- By default, `tar` only combines files; it does not compress them.
+- However, `tar` can also compress files when used with additional options.
+- For example:
+  - `.tar` – Combines multiple files into a single archive without compression.
+  - `.tar.gz` – Combines and compresses multiple files using gzip compression.
+
+**Example:**
+
+```
+tar -cvf archive.tar file1.txt file2.txt
+```
+
+To create a compressed `.tar.gz` archive:
+
+```
+tar -czvf archive.tar.gz file1.txt file2.txt
+```
+
+## **2.&#x20;**`zip`**&#x20;– Combine and Compress Multiple Files**
+
+- `zip` command is used to combine multiple files into a single ZIP archive and compress them.
+- It helps reduce the overall file size, making data transfer easier and faster.
+- Instead of sending multiple files individually, we can combine them into one ZIP file and send it.
+- The receiver can extract or unzip the archive to access the original files.
+
+**Example:**
+
+```
+zip archive.zip file1.txt file2.txt
+```
+
+To extract a ZIP file:
+
+```
+unzip archive.zip
+```
+
+### **Difference Between&#x20;**`tar`**&#x20;and&#x20;**`zip`
+
+| Feature                 | tar               | zip    |
+| ----------------------- | ----------------- | ------ |
+| Combines multiple files | Yes               | Yes    |
+| Compression by default  | No                | Yes    |
+| Supports compression    | Yes, with options | Yes    |
+| Common format           | `.tar`, `.tar.gz` | `.zip` |
+
+## **3.&#x20;**`scp`**&#x20;– Secure Copy**
+
+### **1. What is SCP?**
+
+- `scp` stands for **Secure Copy Protocol**.
+- It is used to securely transfer files and directories between two devices over a network.
+- It uses SSH (Secure Shell) for secure communication.
+- We can transfer files:
+  1. From a local device to a remote Linux server.
+  2. From a remote Linux server to a local device.
+  3. Between two remote servers.
+
+### **2. Copy Files from Local Device to Remote Server**
+
+**Syntax:**
+
+```
+scp -i /path/to/private_key /path/to/local_file username@hostname_or_ip:/remote/destination/
+```
+
+- `scp` – Secure copy command.
+- `-i` – Specifies the identity file (private key).
+- `/path/to/private_key` – Location of the private key on the local device.
+- `/path/to/local_file` – Location of the file that we want to transfer.
+- `username` – Username of the remote server.
+- `hostname_or_ip` – Hostname or IP address of the remote server.
+- `/remote/destination/` – Destination location on the remote server.
+
+**Example:**
+
+```
+scp -i ~/.ssh/mykey.pem notes.txt ubuntu@192.168.1.100:/home/ubuntu/
+```
+
+### **3. Copy Files from Remote Server to Local Device**
+
+**Syntax:**
+
+```
+scp -i /path/to/private_key username@hostname_or_ip:/remote/file/path /local/destination/
+```
+
+- Here, the remote server's file path comes first.
+- The local destination path comes second.
+
+**Example:**
+
+```
+scp -i ~/.ssh/mykey.pem ubuntu@192.168.1.100:/home/ubuntu/notes.txt ~/Downloads/
+```
+
+- This command copies `notes.txt` from the remote server to the local device.
+- The private key is stored on the local device and is used for SSH authentication.
+
+## **4.&#x20;**`rsync`**&#x20;– Remote Synchronization**
+
+### **1. What is rsync?**
+
+- `rsync` is a command used to synchronize files and directories between different locations.
+- It can be used to synchronize:
+  1. Files and directories on the same machine.
+  2. Two different Linux machines.
+  3. A local device and a remote Linux server.
+- It transfers only the differences between source and destination files when possible, reducing unnecessary data transfer.
+- It can use SSH for secure synchronization between remote machines.
+
+### **2. Syntax**
+
+```
+rsync -e "ssh -i /path/to/private_key" -avz /local/source/ username@hostname_or_ip:/remote/destination/
+```
+
+**Explanation:**
+
+- `rsync` – Synchronization command.
+- `-e` – Specifies the remote shell to use (SSH in this example).
+- `ssh -i` – Uses SSH with a specified private key.
+- `/path/to/private_key` – Location of the private key on the local device.
+- `-a` – Archive mode; preserves important file attributes and copies directories recursively.
+- `-v` – Verbose mode; displays detailed information about the transfer.
+- `-z` – Compresses data during transfer.
+- `/local/source/` – Local file or directory that we want to synchronize.
+- `username@hostname_or_ip` – Remote server's username and hostname/IP.
+- `/remote/destination/` – Destination location on the remote server.
+
+**Example:**
+
+```
+rsync -e "ssh -i ~/.ssh/mykey.pem" -avz ./notes/ ubuntu@192.168.1.100:/home/ubuntu/notes/
+```
+
+- This command synchronizes the local `notes` directory with the remote server's `notes` directory.
+- SSH provides secure communication using the specified private key.
+
+### **3. Important Points**
+
+- `rsync` can synchronize files locally as well as over a network.
+- It is efficient because it avoids transferring unchanged data unnecessarily.
+- The `-a` option preserves important file attributes.
+- The `-z` option compresses data during transfer.
+- A trailing `/` in the source directory path means copying the contents of that directory rather than the directory itself.
+
+## **5. Quick Revision**
+
+| Command | Purpose                                                 |
+| ------- | ------------------------------------------------------- |
+| `tar`   | Combines multiple files into a single archive.          |
+| `zip`   | Combines and compresses multiple files.                 |
+| `unzip` | Extracts ZIP archives.                                  |
+| `scp`   | Securely copies files between local and remote devices. |
+| `rsync` | Synchronizes files and directories efficiently.         |
+
+**Important difference to remember:**
+
+- `tar` → Archive files.
+- `zip` → Archive + Compress files.
+- `scp` → Securely transfer files.
+- `rsync` → Synchronize files and directories.
+
+---
+
+# **Linux Networking Commands – Ping, Netstat and Ifconfig**
+
+## **1.&#x20;**`ping`**&#x20;– Check Network Connectivity**
+
+### **1. What is ping?**
+
+- `ping` command is used to check network connectivity between two devices over a network.
+- It helps us determine whether a remote server or device is reachable from our local machine.
+- It works by sending ICMP Echo Request packets to the destination and waiting for ICMP Echo Reply packets.
+- For example, if we want to check whether a website's server is reachable from our machine, we can use the `ping` command.
+- If we receive replies, it indicates that the destination is responding to our connectivity requests.
+
+### **2. Syntax**
+
+```
+ping hostname_or_ip
+```
+
+**Example:**
+
+```
+ping google.com
+```
+
+- This command sends ICMP Echo Request packets to Google's server and waits for replies.
+- If replies are received, it indicates that the destination is reachable through the network.
+
+### **3. Important Points**
+
+- `ping` is commonly used for basic network troubleshooting.
+- It helps identify connectivity issues between devices.
+- It also displays the Round Trip Time (RTT), which indicates how long packets take to travel to the destination and back.
+- A failed ping does not always mean the server is down. The destination may be configured to block ICMP requests.
+
+## **2.&#x20;**`netstat`**&#x20;– Network Statistics**
+
+### **1. What is netstat?**
+
+- `netstat` stands for **Network Statistics**.
+- It is a Linux networking command used to display information about network connections and network-related statistics.
+- It helps us view:
+  1. Active TCP connections.
+  2. UDP connections.
+  3. Listening sockets and ports.
+  4. Routing tables.
+  5. Network interface statistics.
+- It is useful for monitoring network connections and troubleshooting network-related issues.
+
+### **2. Important netstat Options**
+
+| Option | Description                                                 |
+| ------ | ----------------------------------------------------------- |
+| `-a`   | Displays all connections and listening ports.               |
+| `-t`   | Displays TCP connections.                                   |
+| `-u`   | Displays UDP connections.                                   |
+| `-n`   | Displays IP addresses and port numbers in numerical format. |
+| `-l`   | Displays listening sockets.                                 |
+| `-p`   | Displays PID and program name (where permitted).            |
+| `-r`   | Displays the routing table.                                 |
+| `-i`   | Displays network interface statistics.                      |
+
+### **3. Examples**
+
+```
+netstat -a
+```
+
+Displays all connections and listening ports.
+
+```
+netstat -t
+```
+
+Displays TCP connections.
+
+```
+netstat -u
+```
+
+Displays UDP connections.
+
+```
+netstat -tuln
+```
+
+Displays listening TCP and UDP ports in numerical format.
+
+```
+netstat -r
+```
+
+Displays the routing table.
+
+```
+netstat -i
+```
+
+Displays network interface statistics.
+
+**Important:** `netstat` is an older networking utility. On many modern Linux distributions, the `ss` command is preferred as its replacement.
+
+## **3.&#x20;**`ifconfig`**&#x20;– Interface Configuration**
+
+### **1. What is ifconfig?**
+
+- `ifconfig` stands for **Interface Configuration**.
+- It is a Linux networking command-line utility used to view and configure network interfaces.
+- Basically, `ifconfig` helps us check the following information about network interfaces on our Linux machine:
+  1. IP Address.
+  2. MAC Address.
+  3. Subnet Mask.
+  4. Network Interface Status.
+- It can also be used to configure network interfaces, such as enabling or disabling an interface and changing certain network settings.
+
+### **2. Syntax**
+
+```
+ifconfig
+```
+
+\- Displays information about currently active network interfaces.
+
+```
+ifconfig -a
+```
+
+\- Displays information about all network interfaces, including inactive interfaces.
+
+### **3. Important Points**
+
+- `ifconfig` is part of the older `net-tools` package.
+- Modern Linux distributions generally prefer the `ip` command for network interface configuration and management.
+
+**Modern alternative:**
+
+```
+ip addr
+```
+
+Displays IP addresses and information about network interfaces.
+
+```
+ip link
+```
+
+Displays network interface information and status.
+
+## **4. Quick Revision**
+
+| Command    | Purpose                                                       |
+| ---------- | ------------------------------------------------------------- |
+| `ping`     | Checks connectivity between two devices.                      |
+| `netstat`  | Displays network connections, listening ports and statistics. |
+| `ifconfig` | Displays and configures network interfaces.                   |
+| `ss`       | Modern alternative to `netstat` for socket information.       |
+| `ip addr`  | Displays IP addresses and network interface information.      |
+
+**Important differences to remember:**
+
+- `ping` → Checks network reachability.
+- `netstat` → Checks network connections and listening ports.
+- `ifconfig` → Checks and configures network interfaces.
+
+---
+
