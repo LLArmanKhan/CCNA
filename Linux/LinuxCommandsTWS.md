@@ -2531,3 +2531,440 @@ These distinctions are especially important when troubleshooting networking prob
 
 ---
 
+## 1. Remote Server Address Format
+
+Whenever we need to access a remote Linux server, we specify its address using the following format:
+
+**username@public_ip_address**
+
+EG: ec2-user@192.168.1.1
+
+I've organized your explanation into professional Linux notes, correcting a few technical details while preserving your intended concepts.
+
+````
+---
+
+## 1. cURL (Client URL)
+
+### 1.1 What is cURL?
+
+`curl` is a command-line tool used to send HTTP requests to API endpoints and communicate with web servers.
+
+- It is commonly used to interact with REST APIs.
+- It can send different HTTP methods such as GET, POST, PUT and DELETE.
+- It displays the HTTP response received from the server in the terminal.
+- It can also be used with protocols other than HTTP, such as FTP.
+
+### 1.2 Basic Syntax
+
+```bash
+curl -X METHOD URL
+````
+
+Here:
+
+- `curl` → Command used to send a request.
+- `-X` → Specifies the HTTP request method.
+- `METHOD` → GET, POST, PUT, DELETE, etc.
+- `URL` → API endpoint to which the request is sent.
+
+### **1.3 Default GET Request**
+
+If we execute:
+
+```
+curl https://example.com/api/users
+```
+
+- By default, curl sends a GET request.
+- The request is sent to the specified URL/API endpoint.
+- The HTTP response returned by the server is displayed in the terminal.
+
+### **1.4 Different HTTP Request Methods**
+
+```
+curl -X GET https://example.com/api/users
+```
+
+```
+curl -X POST https://example.com/api/users
+```
+
+```
+curl -X PUT https://example.com/api/users/1
+```
+
+```
+curl -X DELETE https://example.com/api/users/1
+```
+
+### **1.5 Important Points**
+
+- `-X` is used to explicitly specify the HTTP method.
+- If we do not specify `-X`, curl uses GET by default for a normal HTTP URL request.
+- The URL identifies the API endpoint.
+- The server processes the request and sends an HTTP response.
+- curl displays the response body in the terminal by default.
+
+## **2. wget (Web Get)**
+
+### **2.1 What is wget?**
+
+`wget` is a command-line utility used to download files and other resources from the internet.
+
+- It downloads files directly to our local device.
+- It requires a URL specifying the resource to download.
+- It does not automatically install the downloaded software.
+- It supports protocols such as HTTP, HTTPS and FTP.
+
+Example:
+
+```
+wget https://example.com/file.zip
+```
+
+This downloads `file.zip` to the current working directory.
+
+### **2.2 Important Points**
+
+- wget downloads files from a specified URL.
+- Downloading means saving a file to our device.
+- Downloading does not mean installing or configuring the software.
+- We may need to install or extract the downloaded file separately, depending on its format.
+
+## **3. Difference Between wget and yum**
+
+```
+Yum is package manager and wget is file downloader
+```
+
+Both commands can download files, but their purposes are different.
+
+| Feature               | wget                                       | yum                       |
+| --------------------- | ------------------------------------------ | ------------------------- |
+| Purpose               | Downloads files                            | Manages software packages |
+| Input                 | URL                                        | Package name              |
+| Download              | Yes                                        | Yes, when needed          |
+| Installation          | Does not install automatically             | Installs packages         |
+| Dependency Management | No automatic package dependency management | Yes                       |
+| Example               | `wget URL`                                 | `yum install nginx`       |
+
+---
+
+
+# Linux Commands: iptables, watch, nmap and route
+
+## 1. iptables (Firewall Management)
+
+### 1.1 What is iptables?
+
+`iptables` is a Linux command-line utility used to manage firewall rules and control network traffic.
+
+It helps us control incoming and outgoing network traffic based on predefined rules.
+
+### 1.2 What Can We Do Using iptables?
+
+Using iptables, we can:
+
+1. **Accept Traffic:** Allow incoming or outgoing network packets.
+2. **Drop Traffic:** Silently discard network packets without sending a response.
+3. **Reject Traffic:** Block network packets and send a rejection response.
+4. **Filter Traffic:** Filter network packets based on:
+   - Source IP address.
+   - Destination IP address.
+   - Source port number.
+   - Destination port number.
+   - Network protocol (TCP, UDP, ICMP, etc.).
+
+5. **Manage Firewall Rules:**
+   - Add new firewall rules.
+   - Update or modify existing rules.
+   - Delete firewall rules.
+   - View existing firewall rules.
+
+### 1.3 Examples of iptables
+
+**1. Allow SSH Traffic (Port 22)**
+
+```bash
+sudo iptables -A INPUT -p tcp --dport 22 -j ACCEPT
+```
+
+This allows incoming TCP traffic destined for port 22.
+
+**2. Block HTTP Traffic (Port 80)**
+
+```bash
+sudo iptables -A INPUT -p tcp --dport 80 -j DROP
+```
+
+This drops incoming TCP traffic destined for port 80.
+
+**3. Allow Traffic From a Particular IP Address**
+
+```bash
+sudo iptables -A INPUT -s 192.168.1.100 -j ACCEPT
+```
+
+This allows incoming packets from the specified source IP address.
+
+**4. Display Existing Firewall Rules**
+
+```bash
+sudo iptables -L -n -v
+```
+
+Displays firewall rules in numerical format along with packet and byte counters.
+
+**5. Delete a Firewall Rule**
+
+```bash
+sudo iptables -D INPUT -p tcp --dport 80 -j DROP
+```
+
+Deletes the matching rule from the INPUT chain.
+
+### 1.4 Important Points
+
+- `iptables` is mainly used for network security and traffic filtering.
+- It helps protect a Linux system by controlling which network packets are allowed or blocked.
+- Firewall rules are evaluated according to their order in the chain.
+- The default policies and existing rules also affect whether traffic is accepted or blocked.
+
+**Main Objective:** To manage firewall rules and control network traffic for security purposes.
+
+---
+
+## 2. watch Command (Continuous Monitoring)
+
+### 2.1 What is watch?
+
+`watch` is a Linux command used to execute a particular command repeatedly and display its output at regular intervals.
+
+It is useful when we want to continuously monitor something and observe how its output changes dynamically.
+
+### 2.2 Basic Syntax
+
+```bash
+watch COMMAND
+```
+
+By default, the watch command executes the specified command every 2 seconds.
+
+### 2.3 Examples of watch
+
+**1. Monitor RAM Usage**
+
+```bash
+watch free -h
+```
+
+- `free` displays memory usage information.
+- `-h` displays memory values in human-readable format (MB, GB, etc.).
+- `watch` refreshes the output every 2 seconds by default.
+
+This allows us to continuously monitor RAM usage.
+
+**2. Change the Refresh Interval**
+
+```bash
+watch -n 5 free -h
+```
+
+Here:
+
+- `-n` specifies the refresh interval.
+- `5` means the command will execute every 5 seconds.
+- `free -h` displays RAM usage.
+
+Therefore, the RAM status will be refreshed every 5 seconds.
+
+**3. Monitor Disk Usage**
+
+```bash
+watch -n 2 df -h
+```
+
+Displays updated disk usage information every 2 seconds.
+
+### 2.4 Important Points
+
+- Default refresh interval: 2 seconds.
+- `-n` is used to specify a custom refresh interval.
+- It repeatedly executes the given command.
+- It is useful for monitoring RAM, disk usage, processes and other system information.
+
+**Main Objective:** To continuously monitor command output and observe changes over time.
+
+---
+
+## 3. nmap (Network Mapper)
+
+### 3.1 What is nmap?
+
+Nmap stands for Network Mapper.
+
+It is a network scanning tool used to discover devices, identify open ports and determine which services are running on a network.
+
+It is widely used for network administration, troubleshooting and security auditing.
+
+### 3.2 What Can We Do Using nmap?
+
+Using nmap, we can:
+
+1. **Discover Network Devices:**
+   - Identify devices that are reachable on a network.
+   - Discover active hosts within a specified network range.
+
+2. **Identify Open Ports:**
+   - Find which ports are open on a target device.
+   - Identify which TCP or UDP ports are accessible.
+
+3. **Identify Running Services:**
+   - Determine which services are running on open ports.
+   - Identify services such as SSH, HTTP, HTTPS and FTP.
+
+4. **Service Version Detection:**
+   - Identify the software and version associated with network services.
+
+5. **Operating System Detection:**
+   - Attempt to identify the operating system of a target device using network fingerprinting techniques.
+
+### 3.3 Examples of nmap
+
+**1. Scan a Particular IP Address**
+
+```bash
+nmap 192.168.1.100
+```
+
+Scans the target IP address and reports discovered open ports.
+
+**2. Scan a Website**
+
+```bash
+nmap example.com
+```
+
+Scans the resolved IP address of the specified domain.
+
+**3. Scan a Particular Port**
+
+```bash
+nmap -p 80 192.168.1.100
+```
+
+Scans port 80 on the target device.
+
+**4. Detect Running Services and Versions**
+
+```bash
+nmap -sV 192.168.1.100
+```
+
+Attempts to identify services and their versions on discovered open ports.
+
+**5. Detect Operating System**
+
+```bash
+sudo nmap -O 192.168.1.100
+```
+
+Attempts to identify the target device's operating system.
+
+**6. Discover Devices on a Network**
+
+```bash
+nmap -sn 192.168.1.0/24
+```
+
+Performs host discovery across the specified network range without performing a port scan.
+
+### 3.4 Important Points
+
+- Nmap stands for Network Mapper.
+- It is used for network discovery and security auditing.
+- It helps identify open ports and running services.
+- It can attempt to detect the operating system of a target device.
+- It helps network administrators identify potentially exposed services and investigate security vulnerabilities.
+
+**Main Objective:** To discover network devices, identify open ports and examine running services.
+
+**Important:** Only scan networks and devices that you own or have explicit permission to test.
+
+---
+
+## 4. route Command (Routing Table Management)
+
+### 4.1 What is route?
+
+`route` is a Linux command used to view and manage the IP routing table.
+
+The routing table contains information about how network packets should be forwarded towards their destinations.
+
+It helps the system determine the next hop or network interface through which packets should be sent.
+
+### 4.2 What Can We Do Using route?
+
+Using the route command, we can:
+
+1. Display the existing routing table.
+2. Add new routing entries.
+3. Delete existing routing entries.
+4. Modify routing configurations.
+
+### 4.3 Examples of route
+
+**1. Display the Routing Table**
+
+```bash
+route
+```
+
+Displays the system's routing table.
+
+**2. Display the Routing Table in Numerical Format**
+
+```bash
+route -n
+```
+
+- `-n` displays IP addresses and gateways in numerical format.
+- It avoids resolving IP addresses into hostnames.
+- It makes the routing table easier and faster to read.
+
+**3. Display Routing Information Using ip**
+
+```bash
+ip route
+```
+
+This is the modern and recommended command for displaying the Linux routing table.
+
+**4. Add a Static Route**
+
+```bash
+sudo route add -net 192.168.2.0 netmask 255.255.255.0 gw 192.168.1.1
+```
+
+Adds a route to the specified network through the given gateway.
+
+**5. Delete a Route**
+
+```bash
+sudo route del -net 192.168.2.0 netmask 255.255.255.0
+```
+
+Deletes the specified routing entry.
+
+### 4.4 Important Points
+
+- The route command is used to view and manage routing table entries.
+- `route -n` displays routing information in numerical format.
+- The routing table helps determine where packets should be forwarded.
+- The modern Linux alternative is `ip route`.
+
+**Main Objective:** To view and manage routing table entries and control how packets are routed towards their destinations.
+
+---
+
