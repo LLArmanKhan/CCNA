@@ -6,7 +6,7 @@ The `wc` command is used to count information from a file.
 
 It provides three main counts by default:
 
-1. Number of lines.
+1. Number of lines. 
 2. Number of words.
 3. Number of bytes.
 
