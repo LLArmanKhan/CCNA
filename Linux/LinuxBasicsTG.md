@@ -1,6 +1,6 @@
 # 01. Introduction to Linux
-
-## 1.1 History of Unix and Linux
+ 
+## 1.1 History of Unix and Linux.  
 
 To understand Linux, we should first understand where it came from.
 
