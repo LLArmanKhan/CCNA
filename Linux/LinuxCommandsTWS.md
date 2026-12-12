@@ -2968,3 +2968,573 @@ Deletes the specified routing entry.
 
 ---
 
+````
+# AWK Command – Complete Notes
+(Linux Commands | Text Processing | CSV & TSV Files)
+
+## 1. What is AWK?
+
+AWK is a Linux command-line utility used for processing and analyzing structured text data.
+
+- AWK is commonly used with CSV (Comma-Separated Values) and TSV (Tab-Separated Values) files.
+- It helps us print data in a formatted manner.
+- It allows us to extract specific information from a file.
+- We can perform operations such as:
+  - Printing a particular roll number.
+  - Printing a particular column.
+  - Printing lines containing a specific word.
+  - Counting the occurrences of a particular word.
+  - Filtering records based on specific conditions.
+  - Performing calculations on data.
+
+**In simple words:** AWK reads a file, checks specified conditions, and performs corresponding actions on the matching lines or records.
+
+## 2. Basic Syntax
+
+```bash
+awk 'condition { action }' file_location
+````
+
+- **Condition:** Specifies which lines or records should be selected.
+- **Action:** Specifies what operation should be performed when the condition matches.
+- **File Location:** Specifies the location of the file on which AWK should operate.
+
+## **3. How Does AWK Work?**
+
+AWK processes a file record by record (usually line by line).
+
+1. AWK reads the first line of the file.
+2. It checks whether the specified condition matches.
+3. If the condition matches, it performs the corresponding action.
+4. It moves to the next line and repeats the process.
+5. This continues until the entire file has been processed.
+
+**Important:** If no condition is specified, AWK executes the specified action for every record.
+
+## **4. BEGIN, Condition-Action and END**
+
+An AWK program can be divided into three main sections:
+
+### **A. BEGIN Block**
+
+- BEGIN is executed before AWK starts processing the input file.
+- It is generally used to perform initialization tasks.
+- We can print starting messages or initialize variables here.
+
+**Example:**
+
+```
+awk 'BEGIN {print "I am the Beginning"}' day5/file2
+```
+
+### **B. Condition-Action Block**
+
+- This block is executed while AWK processes the input file.
+- AWK checks the specified condition for each record.
+- Whenever a condition matches, the corresponding action is performed.
+- We can use multiple condition-action blocks in a single AWK command.
+
+**Example:**
+
+```
+awk '$2>60 {print $0}' day5/file2
+```
+
+This command prints all records where the second field contains a numeric value greater than 60.
+
+### **C. END Block**
+
+- END is executed after AWK finishes processing the entire input file.
+- It is generally used for final operations.
+- We can print completion messages or display calculated results here.
+
+**Example:**
+
+```
+awk 'END {print "Search Ended"}' day5/file2
+```
+
+### **Execution Order**
+
+```
+BEGIN Block
+     |
+     v
+Read the input file
+     |
+     v
+Check Condition
+     |
+     v
+Perform Corresponding Action
+     |
+     v
+Repeat for Every Record
+     |
+     v
+END Block
+```
+
+**Important Points:**
+
+- BEGIN executes before file processing.
+- Condition-Action executes during file processing.
+- END executes after file processing.
+- We can use multiple condition-action blocks.
+- BEGIN and END can also contain conditions and actions.
+
+## **5. Performing Multiple Actions**
+
+If we want to perform multiple actions under a single condition, we can separate those actions using a semicolon (`;`).
+
+**Example:**
+
+```
+awk 'NR>=2 && NR<=10 {print $0; print NR}' day5/file3
+```
+
+This command:
+
+- Checks whether the record number is between 2 and 10.
+- Prints the entire record using `$0`.
+- Prints the record number using `NR`.
+
+## **6. Important AWK Built-in Variables**
+
+| Variable | Description                                              |
+| -------- | -------------------------------------------------------- |
+| `$0`     | Represents the entire current record (line).             |
+| `$1`     | Represents the first field (column).                     |
+| `$2`     | Represents the second field (column).                    |
+| `$3`     | Represents the third field (column).                     |
+| `NR`     | Represents the current record number across input files. |
+| `NF`     | Represents the number of fields in the current record.   |
+| `FS`     | Specifies the input field separator.                     |
+| `OFS`    | Specifies the output field separator.                    |
+
+**Note:** By default, AWK separates fields using whitespace (spaces and tabs). It does not automatically recognize commas as CSV separators.
+
+## **7. Practical AWK Examples**
+
+### **Example 1: Print Records Between a Specific Range**
+
+```
+awk 'NR>=2 && NR<=10 {print $0; print NR}' day5/file3
+```
+
+- `NR>=2 && NR<=10` checks whether the record number is between 2 and 10.
+- `print $0` prints the entire record.
+- `print NR` prints the record number.
+
+### **Example 2: Print Records Based on a Condition**
+
+```
+awk '$1>5 {print $0}' day5/file3
+```
+
+- `$1` represents the first field.
+- `$1>5` checks whether the first field is numerically greater than 5.
+- `print $0` prints the entire matching record.
+
+### **Example 3: Using BEGIN, Condition-Action and END Together**
+
+```
+awk 'BEGIN {print "I am the starting"} $2>60 {print $0} END {print "Search Ended"}' day5/file2
+```
+
+**Execution:**
+
+1. BEGIN prints `I am the starting`.
+2. AWK processes the file record by record.
+3. It checks whether the second field is greater than 60.
+4. If the condition matches, it prints the entire record.
+5. After processing the complete file, END prints `Search Ended`.
+
+### **Example 4: Counting Occurrences of a Particular Word**
+
+```
+awk 'BEGIN {print "I am the Beginning"} /INFO/ {count++; print "count++"} END {print count}' day5/file1
+```
+
+- `/INFO/` searches for records containing the word `INFO`.
+- `count++` increments the count whenever a matching record is found.
+- `print "count++"` prints the text `count++` for every matching record.
+- `END` prints the final value of the count.
+
+**Important:** This example counts matching records (lines), not every occurrence of `INFO` if the word appears multiple times on the same line.
+
+## **8. Important Technical Clarifications**
+
+1. AWK is not restricted to CSV and TSV files. It can process ordinary text files, logs, and other structured or unstructured text.
+2. By default, AWK uses whitespace as the field separator.
+3. For CSV files, we can specify a comma as the field separator using `-F ','`.
+4. For TSV files, we can specify a tab as the field separator using `-F '\t'`.
+5. `NR` represents the record number, whereas `NF` represents the number of fields in the current record.
+6. AWK processes records sequentially and performs actions whenever their conditions match.
+
+**Remember:** AWK = Read + Search + Match Condition + Perform Action + Display Output.
+
+```
+```
+
+````
+# SED Command – Complete Notes
+(Linux Commands | Text Processing)
+
+## 1. What is SED?
+
+SED stands for Stream Editor.
+
+SED is a Linux command-line utility used for searching, extracting, modifying, replacing and manipulating text in files.
+
+- SED is commonly used to extract required text from files.
+- It can work with both structured and unstructured text data.
+- Unlike AWK, SED is not primarily designed for processing column-based structured data.
+- SED processes input sequentially, usually line by line.
+
+## 2. Difference Between AWK and SED
+
+Both AWK and SED are text-processing utilities and can perform several similar operations.
+
+However, their fundamental differences are:
+
+| AWK | SED |
+|---|---|
+| Primarily designed for structured, field-based data processing. | Primarily designed for stream-based text editing. |
+| Works with fields and records. | Works mainly with lines and text patterns. |
+| Useful for extracting particular columns. | Useful for searching, replacing and deleting text. |
+| Supports conditions, calculations and variables. | Supports text manipulation through editing commands. |
+
+**Important:** Both AWK and SED can process structured as well as unstructured text files. Neither is restricted to a particular file format.
+
+## 3. Basic Syntax of SED
+
+```bash
+sed -n -e 'expression' file_location
+````
+
+- `sed` → Stream Editor.
+- `-n` → Suppresses automatic printing.
+- `-e` → Specifies a SED expression.
+- `expression` → Specifies the operation to perform.
+- `file_location` → Location of the input file.
+
+## **4. How Does SED Work?**
+
+SED processes a file line by line.
+
+By default, SED automatically prints every line after processing it.
+
+For example, suppose we have a file containing five lines.
+
+- SED reads line 1 and prints it.
+- SED reads line 2 and prints it.
+- SED reads line 3 and prints it.
+- This continues until the entire file is processed.
+
+### **Problem with Default Printing**
+
+Suppose we execute:
+
+```
+sed -e 's/Arman/abc/g' day5/file2
+```
+
+- SED searches for `Arman`.
+- Wherever it finds `Arman`, it replaces it with `abc`.
+- By default, it prints every processed line.
+
+**Important:** SED does not automatically print matching lines twice. It prints each processed line once, with the modifications applied.
+
+### **Solution: -n Option**
+
+To suppress unnecessary automatic printing, we use `-n`.
+
+```
+sed -n -e 's/Arman/abc/g' day5/file2
+```
+
+Now, automatic printing is disabled.
+
+Only lines explicitly selected for printing using the `p` command will be displayed.
+
+## **5. Important SED Options**
+
+| Option | Purpose                              |
+| ------ | ------------------------------------ |
+| `-n`   | Suppresses automatic printing.       |
+| `-e`   | Specifies a SED expression.          |
+| `-i`   | Modifies the original file directly. |
+
+## **6. Printing Specific Lines Using SED**
+
+If we want to print a particular range of lines, we can specify the starting and ending line numbers.
+
+### **Syntax**
+
+```
+sed -n -e 'X,Yp' file_location
+```
+
+- `X` → Starting line number.
+- `Y` → Ending line number.
+- `p` → Prints the selected lines.
+- `-n` → Suppresses automatic printing.
+
+### **Example: Print Lines 3 to 5**
+
+```
+sed -n -e '3,5p' day5/file2
+```
+
+This command prints only lines 3, 4 and 5.
+
+## **7. Important SED Commands**
+
+| Expression | Purpose                                    |
+| ---------- | ------------------------------------------ |
+| `p`        | Prints the selected line.                  |
+| `d`        | Deletes the selected line from the output. |
+| `s`        | Performs substitution (replacement).       |
+| `=`        | Prints the current line number.            |
+
+## **8. Practical Examples**
+
+### **Example 1: Print a Particular Line**
+
+```
+sed -n '3p' day5/file2
+```
+
+Prints only line number 3.
+
+### **Example 2: Print a Range of Lines**
+
+```
+sed -n '3,5p' day5/file2
+```
+
+Prints lines 3 to 5.
+
+### **Example 3: Replace a Particular Word**
+
+```
+sed 's/Arman/abc/' day5/file2
+```
+
+Replaces the first occurrence of `Arman` in each line with `abc`.
+
+### **Example 4: Replace All Occurrences**
+
+```
+sed 's/Arman/abc/g' day5/file2
+```
+
+- `s` → Substitution.
+- `Arman` → Search pattern.
+- `abc` → Replacement text.
+- `g` → Replaces all occurrences in each line.
+
+### **Example 5: Print Line Numbers Where a Word Exists**
+
+```
+sed -n '/Arman/=' day5/file2
+```
+
+Prints the line numbers containing `Arman`.
+
+### **Example 6: Case-Insensitive Search**
+
+```
+sed -n '/Arman/Ip' day5/file2
+```
+
+Searches for `Arman` without considering uppercase or lowercase differences and prints matching lines.
+
+**Remember:** `I` is a GNU SED extension for case-insensitive matching.
+
+## **9. Quick Revision**
+
+| Concept | Meaning                             |
+| ------- | ----------------------------------- |
+| SED     | Stream Editor                       |
+| `-n`    | Suppresses automatic printing       |
+| `-e`    | Specifies an expression             |
+| `p`     | Prints selected lines               |
+| `d`     | Deletes selected lines from output  |
+| `s`     | Substitution                        |
+| `g`     | Global replacement within each line |
+| `=`     | Prints line number                  |
+| `I`     | Case-insensitive matching (GNU SED) |
+
+**Remember:** SED = Search + Extract + Replace + Edit Text.
+
+````
+
+**Correction to your last command:** You wrote:
+
+```bash
+sed -n -e '3,5 p s/Arman/abc/g' day5/file2
+````
+
+If your intention is to print lines 3–5 and replace `Arman` with `abc` in those lines, use:
+
+```
+sed -n -e '3,5{s/Arman/abc/g; p}' day5/file2
+```
+
+This performs both operations only on lines 3–5.
+
+````
+# GREP Command – Complete Notes
+(Linux Commands | Text Searching)
+
+## 1. What is GREP?
+
+GREP stands for **Global Regular Expression Print**.
+
+GREP is a Linux command-line utility used to search for a particular word, pattern or string inside a file and print the lines in which the match is found.
+
+- GREP searches for a specified word or pattern in a file.
+- It prints the complete line wherever the specified word or pattern matches.
+- It processes the file line by line.
+- It can perform case-sensitive and case-insensitive searches.
+- It can count the number of matching lines.
+- It supports regular expressions for advanced pattern matching.
+
+**In simple words:** We provide GREP with a word, and it searches the file line by line and prints all the lines containing that word.
+
+## 2. Basic Syntax
+
+```bash
+grep [options] 'search_pattern' file_location
+````
+
+- `grep` → Command used for searching.
+- `options` → Specifies additional search behaviour.
+- `search_pattern` → Word or pattern we want to search.
+- `file_location` → Location of the file.
+
+## **3. How Does GREP Work?**
+
+GREP searches the input file line by line.
+
+1. GREP reads the first line.
+2. It checks whether the specified word or pattern exists.
+3. If a match is found, it prints the complete line.
+4. If no match is found, it moves to the next line without printing it.
+5. This process continues until the entire file is searched.
+
+## **4. Important GREP Options**
+
+### **A.&#x20;**`-i`**&#x20;– Case-Insensitive Search**
+
+By default, GREP performs a case-sensitive search.
+
+If we want to ignore uppercase and lowercase differences, we use `-i`.
+
+**Example:**
+
+```
+grep -i 'Arman' day5/file2
+```
+
+This matches:
+
+- Arman
+- arman
+- ARMAN
+- ArMaN
+
+### **B.&#x20;**`-c`**&#x20;– Count Matching Lines**
+
+If we want to count how many lines contain the specified word, we use `-c`.
+
+**Example:**
+
+```
+grep -c 'Arman' day5/file2
+```
+
+This prints the number of lines containing `Arman`, rather than printing the matching lines.
+
+**Important:** `-c` counts matching lines, not the total number of occurrences of the word.
+
+### **C.&#x20;**`-n`**&#x20;– Display Line Numbers**
+
+If we want to display the line numbers along with matching lines, we use `-n`.
+
+**Example:**
+
+```
+grep -n 'Arman' day5/file2
+```
+
+This prints the matching lines along with their line numbers.
+
+### **D.&#x20;**`-v`**&#x20;– Invert Match**
+
+If we want to print all lines that do NOT contain the specified word, we use `-v`.
+
+**Example:**
+
+```
+grep -v 'Arman' day5/file2
+```
+
+This prints all lines except those containing `Arman`.
+
+### **E.&#x20;**`-w`**&#x20;– Match Whole Words**
+
+If we want to search for an exact whole word instead of matching it as part of another word, we use `-w`.
+
+**Example:**
+
+```
+grep -w 'Arman' day5/file2
+```
+
+This matches `Arman` as a complete word, not as part of another word such as `ArmanKhan`.
+
+### **F.&#x20;**`-o`**&#x20;– Print Only Matching Text**
+
+If we want to print only the matching word instead of the complete line, we use `-o`.
+
+**Example:**
+
+```
+grep -o 'Arman' day5/file2
+```
+
+This prints only the matching occurrences of `Arman`.
+
+## **5. Quick Revision**
+
+| Option | Purpose                       |
+| ------ | ----------------------------- |
+| `-i`   | Case-insensitive search       |
+| `-c`   | Count matching lines          |
+| `-n`   | Display matching line numbers |
+| `-v`   | Print non-matching lines      |
+| `-w`   | Match whole words             |
+| `-o`   | Print only matching text      |
+
+## **6. Important Difference: GREP vs SED vs AWK**
+
+| Command | Primary Purpose                                                   |
+| ------- | ----------------------------------------------------------------- |
+| GREP    | Search and find matching lines.                                   |
+| SED     | Search, replace and edit text streams.                            |
+| AWK     | Process structured data, extract fields and perform calculations. |
+
+**Remember:**
+
+- GREP → Find.
+- SED → Edit.
+- AWK → Analyze and Extract.
+
+```
+
+**One important distinction:** `grep -c` counts matching lines, whereas `grep -o 'Arman' file | wc -l` counts individual occurrences of `Arman`.
+```
+
