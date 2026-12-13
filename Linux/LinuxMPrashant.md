@@ -1006,3 +1006,382 @@ command &>> file.txt
 ```
 ---
 
+
+# Linux Environment Variables – Complete Notes
+(Linux Commands | Shell Variables | Environment Configuration)
+
+## 1. What are Environment Variables?
+
+- Linux operates in an environment where different programs, scripts, and processes execute.
+- These programs sometimes require specific values or configurations to execute properly.
+- Environment Variables are used to store these values so that programs and processes can access them when required.
+- For example, if a script requires a particular path, username, or configuration value, we can store that information in an environment variable.
+
+**Basic Format:**
+
+```bash
+VARIABLE_NAME=value
+```
+
+**Example:**
+
+```bash
+NAME=Arman
+```
+
+- `NAME` is the variable name.
+- `Arman` is the value stored inside the variable.
+
+**Important:**
+- Variable names are case-sensitive in Linux.
+- By convention, environment variable names are commonly written in uppercase.
+- There are two important concepts: Shell Variables and Environment Variables.
+
+## 2. Types of Variables in Linux
+
+Variables can be understood based on their scope and availability.
+
+### A. Shell Variable (Local to Current Shell)
+
+- A shell variable is created using a simple variable assignment.
+- It is available only in the current shell session.
+- It is not automatically passed to child processes as an environment variable.
+- When the terminal session is closed, the variable is lost.
+
+**Example:**
+
+```bash
+NAME=Arman
+```
+
+**Explanation:**
+- This creates a shell variable named `NAME`.
+- Its value is `Arman`.
+- It can be accessed within the current shell.
+- It is not automatically available as an environment variable to child processes.
+
+### B. Environment Variable (Exported Variable)
+
+- An environment variable is a variable that is exported into the environment of the shell.
+- It can be accessed by child processes and programs launched from that shell.
+- We use the `export` command to convert a shell variable into an environment variable.
+
+**Syntax:**
+
+```bash
+export VARIABLE_NAME=value
+```
+
+**Example:**
+
+```bash
+export NAME=Arman
+```
+
+**Explanation:**
+- `export` marks the variable for inclusion in the environment of subsequently executed child processes.
+- The variable is available to programs and scripts launched from the current shell.
+- However, it is still temporary unless we save it in a startup configuration file.
+
+**Important Difference:**
+
+| Shell Variable | Environment Variable |
+|---|---|
+| Created using `VAR=value` | Created using `export VAR=value` |
+| Available in the current shell | Available in the current shell and inherited by child processes |
+| Not automatically passed to child processes | Passed to child processes |
+| Temporary by default | Temporary by default |
+
+## 3. Checking Environment Variables
+
+We have different commands to view environment variables.
+
+### A. printenv
+
+- `printenv` is used to display environment variables.
+- If we execute it without any argument, it displays all environment variables.
+
+**Example:**
+
+```bash
+printenv
+```
+
+- Displays all available environment variables.
+
+### B. env
+
+- `env` is also used to display the current environment variables.
+
+**Example:**
+
+```bash
+env
+```
+
+- Displays the environment variables available in the current environment.
+
+### C. Display a Particular Environment Variable
+
+**Syntax:**
+
+```bash
+printenv VARIABLE_NAME
+```
+
+**Example:**
+
+```bash
+printenv HOME
+```
+
+- Displays the value of the `HOME` environment variable.
+
+### D. Using echo Command
+
+We can also display the value of a particular variable using the `echo` command.
+
+**Syntax:**
+
+```bash
+echo $VARIABLE_NAME
+```
+
+**Example:**
+
+```bash
+echo $HOME
+```
+
+**Explanation:**
+- `echo` is used to display text or variable values.
+- `$` indicates that we want to access the value stored inside a variable.
+- `HOME` is the environment variable name.
+- The command displays the value stored in `HOME`.
+
+**Important:**
+- `$` is used to reference a variable's value.
+- We can use `echo` with both shell variables and environment variables.
+
+## 4. Creating and Deleting Environment Variables
+
+### A. Create a Shell Variable
+
+```bash
+NAME=Arman
+```
+
+- Creates a shell variable.
+- It is available only in the current shell.
+- It is not automatically inherited by child processes.
+
+### B. Create an Environment Variable
+
+```bash
+export NAME=Arman
+```
+
+- Creates an environment variable.
+- It is available to child processes.
+- It remains available within the current shell session.
+
+### C. Delete a Variable
+
+We use the `unset` command to delete a variable.
+
+**Syntax:**
+
+```bash
+unset VARIABLE_NAME
+```
+
+**Example:**
+
+```bash
+unset NAME
+```
+
+- Deletes the variable named `NAME` from the current shell.
+- If it was an exported variable, it is also removed from the current shell's environment.
+- It does not automatically remove a variable definition saved in a startup configuration file.
+
+## 5. Making Environment Variables Permanent (User Level)
+
+By default, variables created using `export` are temporary.
+
+For example:
+
+```bash
+export NAME=Arman
+```
+
+- This variable will remain available in the current shell session.
+- Once the terminal session is closed, the variable will not automatically exist in a new session.
+
+If we want an environment variable to be available automatically whenever a particular user starts a new Bash login session, we can save it in that user's startup configuration file.
+
+### A. .bash_profile
+
+- `.bash_profile` is a hidden configuration file present in a user's home directory.
+- It is commonly used to configure user-specific environment variables and startup settings for Bash login shells.
+- We can define permanent environment variables inside this file using the `export` command.
+
+**File Location:**
+
+```bash
+~/.bash_profile
+```
+
+- `~` represents the current user's home directory.
+- `.bash_profile` is a hidden file, not a folder.
+
+### B. Add an Environment Variable
+
+Open the file:
+
+```bash
+nano ~/.bash_profile
+```
+
+Add the following line:
+
+```bash
+export NAME=Arman
+```
+
+Save the file.
+
+**Explanation:**
+- We have added an environment variable named `NAME`.
+- Whenever the user's Bash login shell reads this file, the variable will be exported.
+- It will be available automatically in new applicable login sessions.
+
+### C. Activate the Changes Immediately
+
+After modifying `.bash_profile`, the changes may not be available in the current terminal session automatically.
+
+We have two options:
+
+**Option 1: Close and Reopen the Terminal**
+
+- Close the current terminal session.
+- Open a new login shell.
+- Bash reads the applicable startup configuration file.
+- The environment variable becomes available.
+
+**Option 2: Use the source Command**
+
+```bash
+source ~/.bash_profile
+```
+
+- `source` executes the configuration file in the current shell.
+- The newly added environment variables become available immediately.
+
+**Important:**
+- `.bash_profile` is commonly used for Bash login shells.
+- Interactive non-login Bash shells generally read `.bashrc`.
+- Some distributions configure `.bash_profile` to load `.bashrc`.
+
+## 6. Creating Global Environment Variables (System-Wide)
+
+Sometimes we want an environment variable to be available to all users on a Linux system.
+
+For this, we can configure system-wide startup files.
+
+### A. /etc/profile
+
+- `/etc/profile` is a system-wide shell configuration file.
+- It is generally executed for Bash login shells.
+- It can be used to configure environment variables for multiple users.
+- We can define exported variables inside this file.
+
+**File Location:**
+
+```bash
+/etc/profile
+```
+
+### B. Add a Global Environment Variable
+
+Open the file using administrative privileges:
+
+```bash
+sudo nano /etc/profile
+```
+
+Add the following line:
+
+```bash
+export COMPANY=Linux
+```
+
+**Explanation:**
+- `COMPANY` is the environment variable name.
+- `Linux` is the value stored inside it.
+- `export` makes it available to child processes.
+- Since `/etc/profile` is a system-wide configuration file, the setting can apply to users whose login shells read this file.
+
+### C. Activate the Changes
+
+To apply the changes in the current shell:
+
+```bash
+source /etc/profile
+```
+
+Alternatively:
+- Log out of the current session.
+- Log in again.
+- The system-wide profile configuration will be loaded by the applicable login shell.
+
+**Important:**
+- Modifying `/etc/profile` generally requires administrative privileges.
+- It is a system-wide configuration file.
+- Its settings are applied through the applicable shell startup process, not automatically to every already-running process.
+
+## 7. Difference Between Temporary, User-Level and Global Configuration
+
+| Type | Location / Method | Scope | Persistence |
+|---|---|---|---|
+| Shell Variable | `VAR=value` | Current shell | Temporary |
+| Exported Variable | `export VAR=value` | Current shell and child processes | Temporary |
+| User-Level | `~/.bash_profile` | Particular user | Persistent across applicable login sessions |
+| System-Wide | `/etc/profile` | Users whose login shells read it | Persistent system-wide configuration |
+
+## 8. Important Commands – Quick Revision
+
+| Command | Purpose |
+|---|---|
+| `VAR=value` | Create a shell variable |
+| `export VAR=value` | Create an exported environment variable |
+| `printenv` | Display environment variables |
+| `env` | Display current environment |
+| `printenv VAR` | Display a particular environment variable |
+| `echo $VAR` | Print the value of a variable |
+| `unset VAR` | Delete a variable |
+| `source ~/.bash_profile` | Reload user Bash login configuration |
+| `source /etc/profile` | Reload system-wide Bash profile configuration |
+| `nano ~/.bash_profile` | Edit user-specific Bash profile |
+| `sudo nano /etc/profile` | Edit system-wide Bash profile |
+
+## 9. Final Quick Revision
+
+1. **Environment Variables:** Used to store values and configurations required by programs, scripts, and processes.
+2. **Shell Variable:** Created using `VAR=value` and available within the current shell.
+3. **Export:** Used to make a shell variable available to child processes as an environment variable.
+4. **printenv / env:** Used to display environment variables.
+5. **echo $VAR:** Used to display the value of a variable.
+6. **unset:** Used to delete a variable.
+7. **User-Level Configuration:** Use `~/.bash_profile` to configure persistent user-specific environment variables for applicable Bash login sessions.
+8. **Global Configuration:** Use `/etc/profile` for system-wide Bash login environment configuration.
+9. **source:** Used to execute a configuration file in the current shell and apply its changes immediately.
+
+**Remember:**
+- `VAR=value` = Shell Variable.
+- `export VAR=value` = Environment Variable.
+- `~/.bash_profile` = User-specific persistent configuration.
+- `/etc/profile` = System-wide login shell configuration.
+
+---
+
