@@ -2968,19 +2968,14 @@ Deletes the specified routing entry.
 
 ---
 
-````
 # AWK Command – Complete Notes
 (Linux Commands | Text Processing | CSV & TSV Files)
 
 ## 1. What is AWK?
 
-AWK is a Linux command-line utility used for processing and analyzing structured text data.
-
 - AWK is commonly used with CSV (Comma-Separated Values) and TSV (Tab-Separated Values) files.
-- It helps us print data in a formatted manner.
 - It allows us to extract specific information from a file.
 - We can perform operations such as:
-  - Printing a particular roll number.
   - Printing a particular column.
   - Printing lines containing a specific word.
   - Counting the occurrences of a particular word.
@@ -3101,83 +3096,29 @@ This command:
 
 ## **6. Important AWK Built-in Variables**
 
-| Variable | Description                                              |
-| -------- | -------------------------------------------------------- |
-| `$0`     | Represents the entire current record (line).             |
-| `$1`     | Represents the first field (column).                     |
-| `$2`     | Represents the second field (column).                    |
-| `$3`     | Represents the third field (column).                     |
-| `NR`     | Represents the current record number across input files. |
-| `NF`     | Represents the number of fields in the current record.   |
-| `FS`     | Specifies the input field separator.                     |
-| `OFS`    | Specifies the output field separator.                    |
+| Variable | Description                                                       |
+| -------- | --------------------------------------------------------          |
+| `$0`     | Represents the entire current record (line).                      |
+| `$1`     | Represents the first field (column).                              |
+| `NR`     | Represents the current record number across input files (row no). |
+| `NF`     | Represents the number of fields in the current record.            |
+| `FS`     | Specifies the input field separator.                              |
+| `OFS`    | Specifies the output field separator.                             |
 
 **Note:** By default, AWK separates fields using whitespace (spaces and tabs). It does not automatically recognize commas as CSV separators.
 
-## **7. Practical AWK Examples**
-
-### **Example 1: Print Records Between a Specific Range**
-
-```
-awk 'NR>=2 && NR<=10 {print $0; print NR}' day5/file3
-```
-
-- `NR>=2 && NR<=10` checks whether the record number is between 2 and 10.
-- `print $0` prints the entire record.
-- `print NR` prints the record number.
-
-### **Example 2: Print Records Based on a Condition**
-
-```
-awk '$1>5 {print $0}' day5/file3
-```
-
-- `$1` represents the first field.
-- `$1>5` checks whether the first field is numerically greater than 5.
-- `print $0` prints the entire matching record.
-
-### **Example 3: Using BEGIN, Condition-Action and END Together**
-
-```
-awk 'BEGIN {print "I am the starting"} $2>60 {print $0} END {print "Search Ended"}' day5/file2
-```
-
-**Execution:**
-
-1. BEGIN prints `I am the starting`.
-2. AWK processes the file record by record.
-3. It checks whether the second field is greater than 60.
-4. If the condition matches, it prints the entire record.
-5. After processing the complete file, END prints `Search Ended`.
-
-### **Example 4: Counting Occurrences of a Particular Word**
-
-```
-awk 'BEGIN {print "I am the Beginning"} /INFO/ {count++; print "count++"} END {print count}' day5/file1
-```
-
-- `/INFO/` searches for records containing the word `INFO`.
-- `count++` increments the count whenever a matching record is found.
-- `print "count++"` prints the text `count++` for every matching record.
-- `END` prints the final value of the count.
-
-**Important:** This example counts matching records (lines), not every occurrence of `INFO` if the word appears multiple times on the same line.
-
-## **8. Important Technical Clarifications**
+## **8. Important Points**
 
 1. AWK is not restricted to CSV and TSV files. It can process ordinary text files, logs, and other structured or unstructured text.
 2. By default, AWK uses whitespace as the field separator.
 3. For CSV files, we can specify a comma as the field separator using `-F ','`.
 4. For TSV files, we can specify a tab as the field separator using `-F '\t'`.
-5. `NR` represents the record number, whereas `NF` represents the number of fields in the current record.
-6. AWK processes records sequentially and performs actions whenever their conditions match.
 
 **Remember:** AWK = Read + Search + Match Condition + Perform Action + Display Output.
 
 ```
 ```
 
-````
 # SED Command – Complete Notes
 (Linux Commands | Text Processing)
 
@@ -3244,8 +3185,6 @@ sed -e 's/Arman/abc/g' day5/file2
 - Wherever it finds `Arman`, it replaces it with `abc`.
 - By default, it prints every processed line.
 
-**Important:** SED does not automatically print matching lines twice. It prints each processed line once, with the modifications applied.
-
 ### **Solution: -n Option**
 
 To suppress unnecessary automatic printing, we use `-n`.
@@ -3273,7 +3212,7 @@ If we want to print a particular range of lines, we can specify the starting and
 ### **Syntax**
 
 ```
-sed -n -e 'X,Yp' file_location
+sed -n -e 'X,Y p' file_location
 ```
 
 - `X` → Starting line number.
@@ -3298,62 +3237,7 @@ This command prints only lines 3, 4 and 5.
 | `s`        | Performs substitution (replacement).       |
 | `=`        | Prints the current line number.            |
 
-## **8. Practical Examples**
-
-### **Example 1: Print a Particular Line**
-
-```
-sed -n '3p' day5/file2
-```
-
-Prints only line number 3.
-
-### **Example 2: Print a Range of Lines**
-
-```
-sed -n '3,5p' day5/file2
-```
-
-Prints lines 3 to 5.
-
-### **Example 3: Replace a Particular Word**
-
-```
-sed 's/Arman/abc/' day5/file2
-```
-
-Replaces the first occurrence of `Arman` in each line with `abc`.
-
-### **Example 4: Replace All Occurrences**
-
-```
-sed 's/Arman/abc/g' day5/file2
-```
-
-- `s` → Substitution.
-- `Arman` → Search pattern.
-- `abc` → Replacement text.
-- `g` → Replaces all occurrences in each line.
-
-### **Example 5: Print Line Numbers Where a Word Exists**
-
-```
-sed -n '/Arman/=' day5/file2
-```
-
-Prints the line numbers containing `Arman`.
-
-### **Example 6: Case-Insensitive Search**
-
-```
-sed -n '/Arman/Ip' day5/file2
-```
-
-Searches for `Arman` without considering uppercase or lowercase differences and prints matching lines.
-
-**Remember:** `I` is a GNU SED extension for case-insensitive matching.
-
-## **9. Quick Revision**
+## **8. Quick Revision**
 
 | Concept | Meaning                             |
 | ------- | ----------------------------------- |
@@ -3371,21 +3255,6 @@ Searches for `Arman` without considering uppercase or lowercase differences and 
 
 ````
 
-**Correction to your last command:** You wrote:
-
-```bash
-sed -n -e '3,5 p s/Arman/abc/g' day5/file2
-````
-
-If your intention is to print lines 3–5 and replace `Arman` with `abc` in those lines, use:
-
-```
-sed -n -e '3,5{s/Arman/abc/g; p}' day5/file2
-```
-
-This performs both operations only on lines 3–5.
-
-````
 # GREP Command – Complete Notes
 (Linux Commands | Text Searching)
 
@@ -3535,6 +3404,5 @@ This prints only the matching occurrences of `Arman`.
 
 ```
 
-**One important distinction:** `grep -c` counts matching lines, whereas `grep -o 'Arman' file | wc -l` counts individual occurrences of `Arman`.
-```
+---
 
