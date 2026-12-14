@@ -1362,7 +1362,6 @@ Alternatively:
 | `unset VAR` | Delete a variable |
 | `source ~/.bash_profile` | Reload user Bash login configuration |
 | `source /etc/profile` | Reload system-wide Bash profile configuration |
-| `nano ~/.bash_profile` | Edit user-specific Bash profile |
 | `sudo nano /etc/profile` | Edit system-wide Bash profile |
 
 ## 9. Final Quick Revision
@@ -1382,6 +1381,1135 @@ Alternatively:
 - `export VAR=value` = Environment Variable.
 - `~/.bash_profile` = User-specific persistent configuration.
 - `/etc/profile` = System-wide login shell configuration.
+
+---
+
+# Access Control Lists (ACL) – Complete Notes
+**Linux Administration | File Permissions | User-Level Access Control**
+
+## 1. What is ACL (Access Control List)?
+
+Before understanding ACL, let's understand the problem it solves.
+
+- Linux already provides commands to change file ownership and permissions:
+  - `chown` – Changes the ownership of a file or directory.
+  - `chmod` – Changes the file permissions.
+- But what if we want to grant specific permissions to a particular user without changing the file's owner or group ownership?
+
+**This is where ACL (Access Control List) is used.**
+
+- ACL allows us to grant specific permissions to individual users or groups without changing the file's owner or group ownership.
+- For example:
+  - Suppose we have a file named `file`.
+  - We want to give user `ABC` read and write permissions.
+  - However, we don't want to change the file's ownership, group ownership, or the default permissions for other users.
+  - We can use ACL to grant `ABC` read and write permissions specifically.
+
+**In short:** ACL provides more granular permission control by allowing us to assign specific permissions to users and groups independently of the traditional owner-group-other permission structure.
+
+## 2. ACL Commands
+
+Linux provides two important commands to work with ACL:
+
+1. `getfacl` – Used to view ACL permissions.
+2. `setfacl` – Used to modify ACL permissions.
+
+### A. getfacl Command
+
+- `getfacl` is used to view the access control list of a particular file or directory.
+- It displays information such as:
+  - File owner (user).
+  - Group owner.
+  - Owner permissions.
+  - Specific user permissions.
+  - Specific group permissions.
+  - Permissions for other users.
+
+**Syntax:**
+```bash
+getfacl filename
+```
+
+**Example:**
+```bash
+getfacl file
+```
+
+### B. setfacl Command
+
+- `setfacl` is used to modify ACL permissions.
+- We can grant or modify permissions for specific users and groups without changing the file's ownership.
+
+## 3. Granting Permissions to a Specific User
+
+**Syntax:**
+```bash
+setfacl -m u:username:permissions filename
+```
+
+**Example:**
+```bash
+setfacl -m u:ABC:rw file
+```
+
+- `-m` – Modifies or adds an ACL entry.
+- `u` – Specifies a user.
+- `ABC` – Username.
+- `rw` – Grants read and write permissions.
+- `file` – Name of the file.
+
+The specified user will receive read and write permissions on the file.
+
+## 4. Granting Permissions to a Specific Group
+
+**Syntax:**
+```bash
+setfacl -m g:groupname:permissions filename
+```
+
+**Example:**
+```bash
+setfacl -m g:developers:rwx file
+```
+
+- `-m` – Modifies or adds an ACL entry.
+- `g` – Specifies a group.
+- `developers` – Group name.
+- `rwx` – Grants read, write and execute permissions.
+
+The specified group will receive the assigned permissions.
+
+## 5. Understanding the Plus (+) Sign in ls -l
+
+When we execute:
+
+```bash
+ls -l file
+```
+
+We might get the following output:
+
+```text
+-rw-rw-r--+ 1 ec2-user ec2-user 0 Dec 14 09:25 file
+```
+
+**Important:**
+
+- The `+` sign at the end of the permission field indicates that the file has additional ACL entries.
+- It means the file has extended ACL information beyond the traditional owner-group-other permissions.
+
+For example:
+
+```text
+-rw-rw-r--+
+```
+
+Here, `+` indicates that additional ACL entries are present.
+
+## 6. Removing ACL Permissions
+
+### A. Removing ACL Permission for a Specific User
+
+**Syntax:**
+```bash
+setfacl -x u:username filename
+```
+
+**Example:**
+```bash
+setfacl -x u:ABC file
+```
+
+- `-x` – Removes a specific ACL entry.
+- `u:ABC` – Specifies the user whose ACL entry needs to be removed.
+
+**Note:** Use `-x`, not `-m`, to remove a user-specific ACL entry.
+
+### B. Removing All Extended ACL Entries
+
+**Syntax:**
+```bash
+setfacl -b filename
+```
+
+- `-b` – Removes all extended ACL entries from the file.
+- It removes additional user and group ACL entries and the ACL mask.
+- Traditional owner, group and other permissions remain.
+
+## 7. Applying ACL Permissions to Multiple Files and Directories
+
+Consider the following situation:
+
+- We have a folder containing 100 files.
+- We want to grant a specific user read and write permissions on all files inside that folder.
+- We may also add more files to the folder in the future.
+
+Applying ACL permissions individually to every file would take a lot of time.
+
+We can use recursive ACL modification.
+
+**Syntax:**
+```bash
+setfacl -Rm u:username:permissions foldername/
+```
+
+**Example:**
+```bash
+setfacl -Rm u:ABC:rw foldername/
+```
+
+- `-R` – Applies ACL changes recursively to the directory and its existing contents.
+- `-m` – Modifies or adds ACL entries.
+- `u` – Specifies a user.
+- `ABC` – Username.
+- `rw` – Read and write permissions.
+- `foldername/` – Target directory.
+
+**Important:** `-R` applies permissions to the directory and files/subdirectories that already exist inside it. It does not automatically apply ACL permissions to files created in that directory in the future.
+
+### Applying ACL to Future Files (Default ACL)
+
+If we also want newly created files and directories inside a folder to inherit ACL permissions, we can use Default ACL.
+
+**Syntax:**
+```bash
+setfacl -m d:u:username:permissions foldername/
+```
+
+**Example:**
+```bash
+setfacl -m d:u:ABC:rw foldername/
+```
+
+- `d:` – Specifies a default ACL entry.
+- Newly created files and directories inherit the default ACL, subject to normal permission and inheritance rules.
+
+---
+
+## 8. Quick Revision – ACL Commands
+
+| Command | Purpose |
+|---|---|
+| `getfacl file` | View ACL permissions |
+| `setfacl -m u:ABC:rw file` | Grant user permissions |
+| `setfacl -m g:dev:rwx file` | Grant group permissions |
+| `setfacl -x u:ABC file` | Remove a specific user's ACL entry |
+| `setfacl -b file` | Remove all extended ACL entries |
+| `setfacl -Rm u:ABC:rw folder/` | Apply ACL recursively |
+| `setfacl -m d:u:ABC:rw folder/` | Set default ACL for future contents |
+
+**Remember:**
+- `-m` = Modify/Add ACL entry.
+- `-x` = Remove a specific ACL entry.
+- `-b` = Remove all extended ACL entries.
+- `-R` = Recursive operation.
+- `d:` = Default ACL.
+- `u:` = User ACL.
+- `g:` = Group ACL.
+- `+` in `ls -l` = Extended ACL entries are present.
+
+---
+
+# systemd & Inter-Process Communication (IPC) – Complete Notes
+**Linux Administration | Service Management | Process Management**
+
+# PART 1: systemd and systemctl
+
+## 1. What is systemd?
+
+- `systemd` is the system and service manager used by many modern Linux distributions.
+- It is responsible for managing system services and other system resources.
+- It performs various operations such as:
+  - Starting services.
+  - Stopping services.
+  - Restarting services.
+  - Managing services during system boot.
+  - Managing sockets, timers, and other system units.
+
+**In short:** `systemd` is the service manager of Linux that manages services and other system components.
+
+## 2. What is systemctl?
+
+- `systemctl` is the command-line utility used to interact with `systemd`.
+- Whenever we execute a `systemctl` command, it communicates with `systemd`.
+- `systemd` then performs the requested operation.
+
+For example:
+- If we want to start a service, we use `systemctl start`.
+- If we want to stop a service, we use `systemctl stop`.
+- If we want to check a service's status, we use `systemctl status`.
+
+**In short:**
+- `systemd` = Service Manager.
+- `systemctl` = Command-line tool used to communicate with systemd.
+
+## 3. systemctl Command Syntax
+
+**Syntax:**
+```bash
+systemctl options serviceName
+```
+
+Here:
+- `systemctl` – Command used to interact with systemd.
+- `options` – Operation we want to perform.
+- `serviceName` – Name of the service.
+
+For example, `httpd` is the Apache HTTP Server service name on many Linux distributions.
+
+## 4. Starting and Stopping Services
+
+### A. Start a Service
+
+**Command:**
+```bash
+systemctl start httpd
+```
+
+- Starts the `httpd` service.
+- If the service is already running, it generally remains running.
+
+### B. Stop a Service
+
+**Command:**
+```bash
+systemctl stop httpd
+```
+
+- Stops the currently running `httpd` service.
+
+### C. Check Service Status
+
+**Command:**
+```bash
+systemctl status httpd
+```
+
+- Displays the current status of the service.
+- It provides information such as:
+  - Whether the service is active or inactive.
+  - Whether the service is running.
+  - Main process ID (PID).
+  - Recent service logs.
+
+### D. Restart a Service
+
+**Command:**
+```bash
+systemctl restart httpd
+```
+
+- Restarts the service.
+- If the service is already running, it stops and starts it again.
+- If the service is stopped, it starts it.
+
+**Important:** Restarting a service may temporarily interrupt its operation.
+
+## 5. Enable and Disable Services
+
+### A. Enable a Service
+
+**Command:**
+```bash
+systemctl enable httpd
+```
+
+- Enables the service to start automatically during system boot.
+- Whenever the system starts, systemd will attempt to start this service according to its configured dependencies and conditions.
+
+**Important:** `enable` does not immediately start the service. It configures automatic startup for future boots.
+
+### B. Enable and Start a Service Immediately
+
+**Command:**
+```bash
+systemctl enable --now httpd
+```
+
+- `enable` – Configures the service to start automatically during boot.
+- `--now` – Also starts the service immediately.
+
+This command performs both operations together.
+
+### C. Check Whether a Service Is Enabled
+
+**Command:**
+```bash
+systemctl is-enabled httpd
+```
+
+Possible outputs include:
+- `enabled` – Configured for automatic startup.
+- `disabled` – Not configured for automatic startup.
+- `static` – Cannot be enabled directly because it has no install section; it may be started through dependencies or manually.
+- `masked` – Prevented from being started.
+
+**Note:** The correct command is `is-enabled`, not `is-enable`.
+
+### D. Disable a Service
+
+**Command:**
+```bash
+systemctl disable httpd
+```
+
+- Disables automatic startup during system boot.
+- It does not necessarily stop a currently running service.
+- The service can still be started manually using:
+
+```bash
+systemctl start httpd
+```
+
+**Remember:** Disable means the service will not automatically start at boot, but manual starting is still possible.
+
+## 6. Mask and Unmask Services
+
+### A. What is Masking?
+
+- Sometimes we want to prevent a service from starting completely.
+- Even if someone tries to start it manually, the service should not start.
+- In such situations, we use `mask`.
+
+**Command:**
+```bash
+systemctl mask httpd
+```
+
+- Masks the service by linking its unit file to `/dev/null`.
+- Prevents the service from being started through systemd.
+- Also prevents automatic startup.
+
+**Important:** Masking does not automatically stop a service that is already running.
+
+If the service is already running, we should stop it separately:
+
+```bash
+systemctl stop httpd
+systemctl mask httpd
+```
+
+After masking, attempting to start it will fail:
+
+```bash
+systemctl start httpd
+```
+
+### B. What is Unmasking?
+
+- If we want to remove the restriction created by masking, we use `unmask`.
+- After unmasking, we can start the service normally.
+
+**Command:**
+```bash
+systemctl unmask httpd
+```
+
+Now we can start the service:
+
+```bash
+systemctl start httpd
+```
+
+**Remember:** Unmasking does not automatically start the service or enable it at boot.
+
+## 7. Quick Revision – systemctl Commands
+
+| Command | Purpose |
+|---|---|
+| `systemctl start httpd` | Start service |
+| `systemctl stop httpd` | Stop service |
+| `systemctl status httpd` | Check service status |
+| `systemctl restart httpd` | Restart service |
+| `systemctl enable httpd` | Enable automatic startup |
+| `systemctl enable --now httpd` | Enable and start immediately |
+| `systemctl is-enabled httpd` | Check boot enablement |
+| `systemctl disable httpd` | Disable automatic startup |
+| `systemctl mask httpd` | Prevent service from starting |
+| `systemctl unmask httpd` | Remove masking restriction |
+
+### Important Difference: Disable vs Mask
+
+| Disable | Mask |
+|---|---|
+| Prevents automatic startup at boot. | Prevents systemd from starting the service. |
+| Manual startup is allowed. | Manual startup through systemd is blocked. |
+| Service can still run. | Service cannot be started while masked. |
+| Command: `disable` | Command: `mask` |
+
+---
+
+# PART 2: Inter-Process Communication (IPC)
+
+## 8. What is a Process?
+
+- In Linux, programs and tasks are executed through processes.
+- A process is an instance of a running program.
+- Whenever a program executes, the operating system creates a process to manage its execution.
+
+**Examples:**
+- A web server running on Linux.
+- A database server running on Linux.
+- A process collecting system logs.
+- A process updating data in a file.
+
+Each running process has its own virtual address space and resources.
+
+## 9. Why Do We Need IPC?
+
+Consider the following situation:
+
+- We have two processes: `P1` and `P2`.
+- Sometimes, one process needs information or data from another process.
+- For example:
+  - `P1` = Web Server.
+  - `P2` = Database Server.
+- The web server needs data stored in the database.
+
+**The Problem:**
+
+- Every process has its own virtual address space.
+- One process generally cannot directly access another process's private memory.
+- Therefore, processes need a mechanism to exchange information safely.
+
+**Solution: IPC (Inter-Process Communication).**
+
+## 10. What is IPC?
+
+- IPC stands for Inter-Process Communication.
+- It is a mechanism that allows two or more processes to exchange data and coordinate with each other.
+- Linux provides different IPC mechanisms.
+- These mechanisms allow processes to communicate even though they have separate address spaces.
+
+**In short:** IPC allows different processes to communicate and exchange information with each other.
+
+## 11. Major IPC Mechanisms
+
+Linux provides several IPC mechanisms, including:
+
+1. Pipes.
+2. Sockets.
+3. Shared Memory.
+4. Message Queues.
+5. Semaphores.
+6. Signals.
+
+Let's understand two important mechanisms: Pipes and Sockets.
+
+## 12. IPC Using Pipes
+
+### A. What is a Pipe?
+
+- A pipe is an IPC mechanism that allows processes to exchange data through a communication channel.
+- The kernel manages the pipe.
+- One process writes data into the pipe, and another process reads data from it.
+
+### B. How Does Pipe Communication Work?
+
+Consider two processes:
+
+- `P1` = Process that needs data.
+- `P2` = Process that provides data.
+
+Working:
+
+1. The kernel provides a pipe as a communication channel.
+2. `P2` writes data into the pipe.
+3. The kernel manages the data inside the pipe.
+4. `P1` reads the data from the pipe.
+
+**Flow:**
+
+```text
+P2 (Writer)
+     |
+     | Writes Data
+     v
++----------------+
+|      PIPE      |
+|  Kernel Buffer |
++----------------+
+     |
+     | Reads Data
+     v
+P1 (Reader)
+```
+
+### C. Types of Pipes
+
+There are two major types:
+
+**1. Anonymous Pipes**
+- Generally used between related processes.
+- Usually provide one-way communication.
+- Example: Parent and child processes.
+
+**2. Named Pipes (FIFO)**
+- Can be used for communication between unrelated processes.
+- Have a name in the filesystem.
+- Can be created using the `mkfifo` command.
+
+**Example:**
+```bash
+mkfifo mypipe
+```
+
+---
+
+## 13. IPC Using Sockets
+
+### A. What is a Socket?
+
+- A socket is an IPC communication endpoint.
+- It allows processes to exchange data.
+- Sockets can support communication between processes on the same machine or across different machines over a network.
+
+### B. How Does Socket Communication Work?
+
+Consider two processes:
+
+- `P1` = Web Server.
+- `P2` = Database Server.
+
+Working:
+
+1. Both processes create or use their respective sockets.
+2. One process waits for incoming connections (server side).
+3. The other process initiates a connection (client side).
+4. A connection is established when using a connection-oriented protocol such as TCP.
+5. The client sends data through its socket.
+6. The receiving process gets the data through its socket.
+7. The receiving process can send a response through the same connection.
+
+**Flow:**
+
+```text
++------------------+         +------------------+
+|   P2 (Client)    |         |   P1 (Server)    |
+|                  |         |                  |
+| Client Socket    |         | Server Socket    |
++--------+---------+         +---------+--------+
+         |                             |
+         |       TCP Connection        |
+         +-----------------------------+
+                     |
+                Data Exchange
+```
+
+**Important:**
+- A socket is not necessarily associated with a TCP port.
+- TCP and UDP sockets use port numbers for network communication.
+- Unix Domain Sockets can communicate locally without using IP addresses or TCP/UDP ports.
+- Sockets are not limited to TCP; they can also use UDP and other communication types.
+
+## 14. Pipes vs Sockets
+
+| Feature | Pipes | Sockets |
+|---|---|---|
+| Communication | Between processes | Between processes |
+| Network communication | Not normally used for network communication | Supported |
+| Data exchange | Read and write | Send and receive |
+| Kernel involvement | Yes | Yes |
+| Types | Anonymous and Named | Unix Domain, TCP, UDP, etc. |
+| Communication | Usually local | Local or network-based |
+
+## 15. Checking Socket Information Using systemctl
+
+Since systemd also manages socket units, we can use `systemctl` to view socket information.
+
+### A. List All Socket Units
+
+**Command:**
+```bash
+systemctl list-sockets
+```
+
+- Displays socket units managed by systemd.
+- Shows information such as:
+  - Listening address or socket path.
+  - Associated service.
+  - Socket unit name.
+
+**Important:** This command displays systemd-managed socket units, not every socket currently present in the Linux kernel.
+
+### B. Understanding Socket Types
+
+Sockets can use different communication types:
+
+**1. Stream Sockets**
+- Provide a reliable, connection-oriented byte stream.
+- Commonly use TCP for network communication.
+- Data is delivered in order when the connection operates normally.
+
+**2. Datagram Sockets**
+- Provide message-based communication.
+- Commonly use UDP for network communication.
+- Do not require a connection to be established before sending each datagram.
+
+**3. Other Socket Types**
+- `SOCK_SEQPACKET` – Connection-oriented communication that preserves message boundaries.
+- `SOCK_RAW` – Allows access to lower-level network protocols.
+
+### C. Show Socket Unit Type Information
+
+To display the available unit types supported by systemd:
+
+```bash
+systemctl show --property=UnitTypes
+```
+
+To inspect a particular socket unit:
+
+```bash
+systemctl status name.socket
+```
+
+**Note:** `systemctl show --property=UnitTypes` displays systemd unit types. It is not a command for listing stream and datagram socket types.
+
+---
+
+# 16. Quick Revision – Important Concepts
+
+| Concept | Meaning |
+|---|---|
+| systemd | Linux system and service manager |
+| systemctl | Command-line tool to interact with systemd |
+| Process | Instance of a running program |
+| IPC | Inter-Process Communication |
+| Pipe | Communication channel between processes |
+| Socket | Communication endpoint between processes |
+| Stream Socket | Connection-oriented, byte-stream communication |
+| Datagram Socket | Message-based communication |
+| TCP | Reliable, connection-oriented transport protocol |
+| UDP | Connectionless transport protocol |
+
+**Remember:**
+- `systemd` manages services and other system units.
+- `systemctl` communicates with systemd.
+- Every process has its own virtual address space.
+- IPC allows processes to exchange data.
+- Pipes and sockets are two important IPC mechanisms.
+- Pipes are generally used for local process communication.
+- Sockets support both local and network communication.
+- systemd socket units can activate associated services when connections or data arrive.
+
+---
+
+# Jobs, Foreground & Background, Nice Value and nohup – Complete Notes
+**Linux Administration | Process Management | Job Control**
+
+# PART 1: Jobs in Linux
+
+## 1. What are Jobs?
+
+- A job is a task or command sequence that is managed by the shell.
+- Whenever we execute a command in the shell, it can be treated as a job.
+- Every job is assigned a unique Job ID by the shell.
+- A single job can contain multiple processes.
+
+**Example:**
+- Suppose we execute a command that starts multiple processes.
+- Those processes can work together as part of a single job.
+- The shell manages that job as one unit for job control.
+
+**Important Difference: Jobs vs Processes**
+
+| Jobs | Processes |
+|---|---|
+| Managed by the shell. | Managed by the operating system/kernel. |
+| Have a Job ID. | Have a Process ID (PID). |
+| One job can contain multiple processes. | Each process has its own PID. |
+| Used for shell job control. | Used for process management. |
+
+**Remember:** Jobs and processes are two different concepts. A job is a shell-level concept, whereas a process is an operating-system-level concept.
+
+# PART 2: Foreground and Background Jobs
+
+## 2. What is a Foreground Job?
+
+- When we execute a command in the foreground, the shell waits for that command or job to finish.
+- The job occupies the terminal's foreground.
+- We generally cannot enter another command in the same terminal until the foreground job finishes or is suspended.
+
+**Example:**
+```bash
+ping google.com
+```
+
+- The `ping` command runs in the foreground.
+- The terminal remains occupied while it is running.
+- We can stop it using `Ctrl + C`.
+
+## 3. What is a Background Job?
+
+- When we execute a command in the background, the job continues running without occupying the terminal's foreground.
+- We can execute other commands in the same terminal while the background job continues its work.
+
+**Syntax:**
+```bash
+command &
+```
+
+**Example:**
+```bash
+ping google.com &
+```
+
+- `&` – Runs the command in the background.
+- The shell immediately returns the prompt.
+- The background job continues running.
+
+## 4. Checking Running Jobs
+
+We can use the `jobs` command to see the jobs managed by the current shell.
+
+**Command:**
+```bash
+jobs
+```
+
+**Example Output:**
+```text
+[1]+  Running    ping google.com &
+[2]-  Stopped    nano file.txt
+```
+
+Explanation:
+
+- `[1]` – Job ID 1.
+- `[2]` – Job ID 2.
+- `Running` – Job is running in the background.
+- `Stopped` – Job is currently suspended.
+- `+` – Current job.
+- `-` – Previous job.
+
+**Important:** The `jobs` command shows jobs belonging to the current shell, not all system processes.
+
+## 5. Moving Jobs Between Foreground and Background
+
+Sometimes, we may have a job running in the foreground and want to move it to the background.
+
+### A. Moving a Foreground Job to the Background
+
+**Step 1:**
+
+Press:
+```text
+Ctrl + Z
+```
+
+- Suspends the currently running foreground job.
+- The job does not terminate; it becomes stopped.
+
+**Step 2:**
+
+Execute:
+```bash
+bg %jobID
+```
+
+**Example:**
+```bash
+bg %1
+```
+
+- `bg` – Resumes a stopped job in the background.
+- `%1` – Specifies Job ID 1.
+
+### B. Moving a Background Job to the Foreground
+
+**Command:**
+```bash
+fg %jobID
+```
+
+**Example:**
+```bash
+fg %1
+```
+
+- `fg` – Brings a background or stopped job into the foreground.
+- `%1` – Specifies Job ID 1.
+
+**Important:** `bg` resumes a stopped job in the background. It does not move an already-running background job anywhere.
+
+## 6. Quick Revision – Job Control Commands
+
+| Command | Purpose |
+|---|---|
+| `jobs` | List current shell jobs |
+| `command &` | Start a command in the background |
+| `Ctrl + Z` | Suspend foreground job |
+| `bg %1` | Resume Job 1 in background |
+| `fg %1` | Bring Job 1 to foreground |
+| `Ctrl + C` | Interrupt foreground job |
+
+---
+
+# PART 3: Nice Value and Process Priority
+
+## 7. What is Nice Value?
+
+- Nice value is a parameter associated with a process.
+- It determines the relative scheduling preference of a process for CPU time.
+- Nice values range from `-20` to `+19`.
+
+**Important Rule:**
+
+- Lower Nice Value = Higher Scheduling Priority.
+- Higher Nice Value = Lower Scheduling Priority.
+
+| Nice Value | Priority |
+|---|---|
+| -20 | Highest |
+| -10 | High |
+| 0 | Default |
+| +10 | Low |
+| +19 | Lowest |
+
+**Remember:** Nice value is associated with a process, not a job.
+
+## 8. Understanding Process Priority
+
+Priority does not mean that a process will necessarily execute first or receive more RAM.
+
+It mainly affects how the CPU scheduler distributes CPU time among competing processes.
+
+**Example:**
+
+Suppose we have two processes:
+
+- P1 has a Nice Value of `-10`.
+- P2 has a Nice Value of `+10`.
+
+If both processes are competing for CPU resources under comparable scheduling conditions:
+
+- P1 has a higher scheduling preference.
+- P1 generally receives a larger share of CPU time than P2.
+
+**Important:**
+- Nice value influences CPU scheduling.
+- It does not directly control RAM allocation.
+- It does not guarantee that a process will always execute first.
+- Actual CPU scheduling also depends on other factors.
+
+## 9. Checking Nice Value Using ps
+
+We can use the `ps` command to check the Nice Value of a process.
+
+**Syntax:**
+```bash
+ps -l -p PID
+```
+
+**Example:**
+```bash
+ps -l -p 1234
+```
+
+Example Output:
+```text
+F S UID PID PPID C PRI NI ADDR SZ WCHAN TTY TIME CMD
+4 S 1000 1234 1000 0  80  0  -    -  -     pts/0 00:00:01 bash
+```
+
+Important fields:
+
+- `PID` – Process ID.
+- `PRI` – Scheduling priority shown by `ps`.
+- `NI` – Nice Value.
+
+**Remember:** The `NI` column displays the Nice Value of the process.
+
+## 10. Changing Nice Value Using renice
+
+If we want to change the Nice Value of an already-running process, we use the `renice` command.
+
+**Syntax:**
+```bash
+sudo renice -n new_nice_value -p PID
+```
+
+**Example:**
+```bash
+sudo renice -n 10 -p 1234
+```
+
+Explanation:
+
+- `renice` – Changes the Nice Value of an existing process.
+- `-n 10` – Sets the new Nice Value to 10.
+- `-p 1234` – Specifies the Process ID.
+
+**Important:**
+- Normal users can generally increase the Nice Value (reduce scheduling priority) of processes they own.
+- Increasing scheduling priority by lowering the Nice Value generally requires root privileges or appropriate capabilities.
+
+## 11. Setting Nice Value While Starting a Process
+
+We can also specify the Nice Value when starting a new process using the `nice` command.
+
+**Syntax:**
+```bash
+nice -n nice_value command
+```
+
+**Example:**
+```bash
+nice -n 10 ping google.com
+```
+
+This starts the command with a Nice Value of 10.
+
+**Difference Between nice and renice:**
+
+| Command | Purpose |
+|---|---|
+| `nice` | Sets Nice Value when starting a process |
+| `renice` | Changes Nice Value of an existing process |
+
+---
+
+# PART 4: nohup Command
+
+## 12. What is nohup?
+
+- Normally, when we start a job from a terminal and close that terminal, the associated shell may send a SIGHUP (Hangup) signal to its jobs.
+- This can cause the jobs to terminate.
+- Sometimes, we want a process or script to continue running even after the terminal is closed.
+
+**This is where the `nohup` command is used.**
+
+- `nohup` stands for No Hangup.
+- It runs a command with the SIGHUP signal ignored.
+- Therefore, the process can continue running even after the terminal session ends, provided no other termination condition occurs.
+
+**Important Technical Clarification:**
+
+- Closing a terminal does not mean the Linux kernel directly sends SIGHUP to every process.
+- The shell or terminal session mechanism is generally responsible for delivering SIGHUP to affected jobs.
+- `nohup` makes the command ignore SIGHUP.
+
+## 13. Running a Script Using nohup
+
+**Syntax:**
+```bash
+nohup /path/to/script.sh
+```
+
+**Example:**
+```bash
+nohup /home/ec2-user/script.sh
+```
+
+- Runs the script while ignoring SIGHUP.
+- The script can continue running after the terminal closes.
+- By default, output is redirected to `nohup.out` if the standard output is connected to a terminal.
+
+## 14. Running a Script in the Background Using nohup
+
+If we want the script to run in the background as well, we use `&`.
+
+**Syntax:**
+```bash
+nohup /path/to/script.sh &
+```
+
+**Example:**
+```bash
+nohup /home/ec2-user/script.sh &
+```
+
+Explanation:
+
+- `nohup` – Makes the command ignore SIGHUP.
+- Script location – Specifies the script to execute.
+- `&` – Runs the command in the background.
+
+**Important Difference:**
+
+- `nohup` protects the command against SIGHUP.
+- `&` runs the command in the background.
+- Both can be used together.
+
+## 15. Understanding nohup.out
+
+Whenever we use `nohup` and standard output is connected to a terminal, the output is redirected to a file named:
+
+```text
+nohup.out
+```
+
+- `nohup.out` stores the standard output of the command.
+- Standard error is also redirected there by default in this situation.
+- It allows us to inspect the output even after closing the terminal.
+
+**Example:**
+```bash
+nohup ./script.sh &
+```
+
+To view the output:
+```bash
+cat nohup.out
+```
+
+To monitor the output continuously:
+```bash
+tail -f nohup.out
+```
+
+**Important:** `nohup.out` is not necessarily created in every situation. If output is explicitly redirected elsewhere, or is not connected to a terminal, the default file may not be used.
+
+## 16. Redirecting Logs to a Custom File
+
+Instead of using the default `nohup.out`, we can specify our own output file.
+
+**Example:**
+```bash
+nohup ./script.sh > output.log 2>&1 &
+```
+
+Explanation:
+
+- `>` – Redirects standard output.
+- `output.log` – Custom log file.
+- `2>&1` – Redirects standard error to the same destination as standard output.
+- `&` – Runs the command in the background.
+
+This is particularly useful when running scripts on servers because we can maintain their output in a specific log file.
+
+---
+
+# 17. Quick Revision – Important Commands
+
+| Command | Purpose |
+|---|---|
+| `jobs` | Display shell-managed jobs |
+| `ping google.com &` | Run command in background |
+| `Ctrl + Z` | Suspend foreground job |
+| `bg %1` | Resume job in background |
+| `fg %1` | Resume job in foreground |
+| `ps -l -p PID` | Check process Nice Value |
+| `nice -n 10 command` | Start process with Nice Value 10 |
+| `sudo renice -n 10 -p PID` | Change existing process Nice Value |
+| `nohup ./script.sh` | Run command ignoring SIGHUP |
+| `nohup ./script.sh &` | Run command in background ignoring SIGHUP |
+| `tail -f nohup.out` | Monitor nohup output |
+
+## 18. Important Concepts to Remember
+
+1. Jobs are managed by the shell, whereas processes are managed by the operating system.
+2. One job can contain multiple processes.
+3. Foreground jobs occupy the terminal's foreground.
+4. Background jobs allow us to execute other commands in the same terminal.
+5. Nice Value ranges from `-20` to `+19`.
+6. Lower Nice Value means higher CPU scheduling preference.
+7. `nice` sets the Nice Value when starting a process.
+8. `renice` modifies the Nice Value of an existing process.
+9. `nohup` makes a command ignore the SIGHUP signal.
+10. `&` runs a command in the background.
+11. `nohup.out` stores redirected command output by default when applicable.
 
 ---
 
