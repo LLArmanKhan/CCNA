@@ -2,7 +2,7 @@
 # Linux Boot Process – Complete Notes
 (Linux Fundamentals | System Booting)
 
-## 1. What is Boot Process?
+## 1. What is Boot Process?  
 
 - Boot Process is a sequence of steps that takes place when we turn ON a computer or server.
 - Its main purpose is to load the Operating System into memory and make the system ready to use.
