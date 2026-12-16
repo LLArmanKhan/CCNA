@@ -1,6 +1,6 @@
 
 # Network Time Protocol (NTP)
-**(CCNA Fundamentals) (Time Synchronization)**
+**(CCNA Fundamentals) (Time Synchronization)**.  
 
 ## 1. What is NTP?
 
