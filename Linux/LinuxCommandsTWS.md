@@ -2,7 +2,7 @@
 
 ## 1. `wc` – Word Count   
 
-The `wc` command is used to count information from a file.
+The `wc` command is used to count information from a file.   
 
 It provides three main counts by default:
 
